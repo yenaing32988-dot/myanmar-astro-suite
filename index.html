@@ -268,7 +268,26 @@ License-Reference: /usr/share/common-licenses/GPL-3
 .v31-note button{min-height:38px}
 @media(max-width:340px){.v31-timer-grid,.v31-fields{grid-template-columns:1fr}}
 </style>
-</head><body><header class="app-head"><div class="wrap"><div class="brand"><div class="mark">✥</div><div><h1>အဋ္ဌလဂ်</h1><small>မန္တလေး · V3.1</small></div></div><button id="hubTheme"></button></div></header><main><div class="screen" data-module="home">
+<style id="v32-style">
+.v32-result-title{margin:12px 0 6px;color:var(--accent);font-size:14px;line-height:1.8}
+.v32-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 16px;align-items:stretch}
+.v32-pair>article{border:1px solid var(--line);padding:7px;border-radius:10px;display:flex;flex-direction:column;min-width:0}
+.v32-pair h4{font-size:13px;text-align:center;margin:0 0 6px;line-height:1.8}
+.v32-pair p{font-size:12px;line-height:1.8;text-align:center;flex:1;margin:4px 0 8px;overflow-wrap:anywhere}
+.v32-pair .pattern-grid{width:100%;box-sizing:border-box;max-width:290px;grid-template-rows:repeat(3,minmax(0,1fr));margin:0 auto;flex:0 0 auto}
+.v32-pair .pattern-grid .v32-active{background:#166550;color:white;box-shadow:inset 0 0 0 2px #dfc075}
+.v32-pair .pattern-grid .tr-cell{font-size:clamp(10px,2.8vw,18px)}
+.v32-life-item{border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:10px}
+.v32-life-item summary{font-size:14px;color:var(--accent);margin:0}
+.v32-current{background:var(--soft);border-color:var(--accent)!important}
+.v32-life-item li{line-height:1.8;padding:4px 0}
+.v32-life-item ol{padding-left:22px}
+.v32-search{margin:8px 0}
+.v32-search input{width:100%}
+#v32Tools [hidden],#a_trSaved .v32-filtered{display:none!important}
+@media(max-width:340px){.v32-pair{grid-template-columns:1fr}}
+</style>
+</head><body><header class="app-head"><div class="wrap"><div class="brand"><div class="mark">✥</div><div><h1>အဋ္ဌလဂ်</h1><small>မန္တလေး · V3.2</small></div></div><button id="hubTheme"></button></div></header><main><div class="screen" data-module="home">
 <section class="home-hero"><div class="hero-mark" aria-hidden="true">✥</div><h2>အဋ္ဌလဂ်</h2><p class="muted" id="homeDate"></p><div class="clock" id="homeClock"></div><p id="homeLunar"></p><div id="homeFlags" class="flex"></div></section>
 <div class="home-tiles">
 <button class="home-tile" data-screen="birth"><span class="glyph">▦</span><strong>အဋ္ဌလဂ်ဗေဒင်</strong><span class="muted">မူလ၊ ကောဇာ၊ ဂြိုဟ်အိပ်၊ ဂြိုဟ်စား၊ နေ့ခွင်</span></button>
@@ -300,6 +319,17 @@ License-Reference: /usr/share/common-licenses/GPL-3
 <form id="v31JournalForm" class="v31-fields"><label>ရက်စွဲ<input type="date" id="v31NoteDate" required></label><label>ဌာန<select id="v31NoteHouse"><option value="">အထွေထွေ</option></select></label><label>အမျိုးအစား<select id="v31NoteType"><option>ယတြာ</option><option>ကျင့်စဉ်</option><option>မှတ်စု</option></select></label><label class="v31-full">မှတ်စု<textarea id="v31NoteText" rows="4" maxlength="4000" required placeholder="မိမိပြုလုပ်ခဲ့သော ယတြာ၊ ကျင့်စဉ် သို့မဟုတ် မှတ်ချက်"></textarea></label><label class="v31-check"><input type="checkbox" id="v31NoteDone"> ပြီးမြောက်ပြီး</label><div class="flex"><button type="submit" class="primary" id="v31NoteSave">သိမ်းမည်</button><button type="button" id="v31NoteCancel">အသစ်ရေးမည်</button></div></form>
 <p class="tiny" role="status" id="v31NoteStatus"></p><div id="v31NoteList"></div></details>
 </div>
+<div class="v31-tools no-print" id="v32Tools">
+<details class="v31-card" id="v32Compare"><summary>ဇာတာနှစ်ဦး နှိုင်းယှဉ်ခြင်း</summary>
+<p class="tiny">လက်ရှိဖြည့်ထားသော ဇာတာ သို့မဟုတ် သိမ်းထားသော ဇာတာနှစ်ခုကို တူညီသော တွက်ရက်/အချိန်ဖြင့် ခွင် ၅ မျိုး ယှဉ်ကြည့်ပါ။</p>
+<div class="v31-fields"><label>ပထမ ဇာတာ<select id="v32PersonA"></select></label><label>ဒုတိယ ဇာတာ<select id="v32PersonB"></select></label><label>တွက်ရက်<input id="v32CompareDate" type="date" min="1900-01-01" max="2200-12-31"></label><label>တွက်ချိန် (MST)<input id="v32CompareTime" type="time"></label><button type="button" class="primary v31-full" id="v32CompareGo">နှိုင်းယှဉ်မည်</button></div><div id="v32CompareResult"></div>
+</details>
+<details class="v31-card" id="v32Time"><summary>အတိတ်၊ ပစ္စုပ္ပန်၊ အနာဂတ် နှိုင်းယှဉ်ခြင်း</summary><p class="tiny">လက်ရှိဇာတာအတွက် ရက်စွဲသုံးခု ရွေးပြီး သက်ရောက်ဌာန ၅ မျိုးကို ယှဉ်ကြည့်ပါ။</p><div class="v31-fields"><label>အတိတ်<input id="v32Past" type="date" min="1900-01-01" max="2200-12-31"></label><label>ပစ္စုပ္ပန်<input id="v32Present" type="date" min="1900-01-01" max="2200-12-31"></label><label>အနာဂတ်<input id="v32Future" type="date" min="1900-01-01" max="2200-12-31"></label><label>တွက်ချိန် (MST)<input id="v32TimeOfDay" type="time"></label><button type="button" class="primary v31-full" id="v32TimeGo">သုံးကာလ နှိုင်းယှဉ်မည်</button></div><div id="v32TimeResult"></div>
+</details>
+<details class="v31-card" id="v32Life"><summary>၁၀၈ နှစ် သက်ရောက်ဘဝလမ်းကြောင်း</summary><p class="tiny">မူလဂြိုဟ်သက်နှင့် ဂြိုဟ်စားနယ်နိမိတ်အတိုင်း ၁၀၈ နှစ်ပြည့်အထိ ပြသည်။ နှစ်စဉ်ဇယားသည် မွေးနေ့နှစ်ပတ်လည်ရက်၊ MST ၀၀:၀၀ ကို အခြေခံသည်။</p><button type="button" id="v32LifeGo">ဘဝလမ်းကြောင်းကြည့်မည်</button><div id="v32LifeResult"></div></details>
+<details class="v31-card" id="v32Backup"><summary>ဇာတာနှင့် မှတ်စု Backup / Restore</summary><p class="tiny">ဇာတာနှင့် မှတ်စုများကို JSON ဖိုင်အဖြစ် ဖုန်းထဲသို့ သိမ်းနိုင်သည်။ ကိုယ်ရေးအချက်အလက် ပါဝင်သောကြောင့် လုံခြုံစွာ သိမ်းပါ။ ပြန်သွင်းရာတွင် ရှိပြီးသား မှတ်တမ်းများကို မဖျက်ဘဲ ပေါင်းထည့်မည်။</p>
+<div class="flex"><button type="button" class="primary" id="v32BackupSave">Backup ဖိုင်ထုတ်မည်</button><button type="button" id="v32BackupChoose">Restore ဖိုင်ရွေးမည်</button><input type="file" id="v32BackupFile" accept=".json,application/json" hidden></div><p class="tiny" id="v32BackupCounts"></p><p id="v32BackupStatus" role="status" class="tiny"></p><button type="button" id="v32BackupMerge" class="primary" hidden>ရှိပြီးသား စာရင်းနှင့် ပေါင်းထည့်မည်</button></details>
+</div>
 <details class="tr-advanced no-print"><summary>ဌာန ၈ ပါး သီးသန့်ဖတ်ရန်</summary><div class="house-directory"><button type="button" data-house-reader="ပါရိဝါရ">ပါရိဝါရ</button><button type="button" data-house-reader="အာယု">အာယု</button><button type="button" data-house-reader="နာဂရ">နာဂရ</button><button type="button" data-house-reader="ဘုမ္မိ">ဘုမ္မိ</button><button type="button" data-house-reader="ဂဟပတိ">ဂဟပတိ</button><button type="button" data-house-reader="တေဇ">တေဇ</button><button type="button" data-house-reader="ဋ္ဌာန">ဋ္ဌာန</button><button type="button" data-house-reader="သီရိ">သီရိ</button></div></details><section class="tr-benefit-section"><h2>ဌာနအလိုက် အကျိုးပေး</h2><p class="tiny">ပေးထားသော ရိုးရာစာမူအရ ဖော်ပြချက်ဖြစ်ပြီး ကျန်းမာရေးနှင့် အနာဂတ်အခြေအနေကို အာမခံခြင်း မဟုတ်ပါ။</p><div id="a_trBenefits" role="status"></div><details><summary>ဌာန ၈ ပါး အကျိုးပေးအားလုံး</summary><div id="a_trBenefitAll"></div></details></section>
 <section class="tr-benefit-section tr-yatra-section"><h2>ဌာနအလိုက် ယတြာ</h2><div id="a_trYatra"></div></section>
 <section class="tr-benefit-section tr-yatra-section"><h2>နေ့နံအလိုက် မဂ္ဂင်နှင့် သတ္တာဟ</h2><details><summary>မဂ္ဂင် ၈ ပါး</summary><div style="overflow-x:auto"><table><thead><tr><th>နေ့နံ</th><th>မဂ္ဂင်</th></tr></thead><tbody><tr><td>တနင်္ဂနွေ</td><td>သမ္မာ ဒိဋ္ဌိ</td></tr><tr><td>တနင်္လာ</td><td>သမ္မာ သင်္ကပ္ပ</td></tr><tr><td>အင်္ဂါ</td><td>သမ္မာ ဝါစာ</td></tr><tr><td>ဗုဒ္ဓဟူး</td><td>သမ္မာ ကမ္မန္တ</td></tr><tr><td>စနေ</td><td>သမ္မာ အာဇီဝ</td></tr><tr><td>ကြာသပတေး</td><td>သမ္မာ ဝါယမ</td></tr><tr><td>ရာဟု</td><td>သမ္မာ သတိ</td></tr><tr><td>သောကြာ</td><td>သမ္မာ သမာဓိ</td></tr></tbody></table></div></details><details><summary>သတ္တာဟ ၇ ပါး</summary><div style="overflow-x:auto"><table><thead><tr><th>နေ့နံ</th><th>သတ္တာဟ</th></tr></thead><tbody><tr><td>တနင်္ဂနွေ</td><td>ပလ္လင်္က သတ္တာဟ</td></tr><tr><td>တနင်္လာ</td><td>အနိမိသ သတ္တာဟ</td></tr><tr><td>အင်္ဂါ</td><td>စင်္ကမ သတ္တာဟ</td></tr><tr><td>ဗုဒ္ဓဟူး</td><td>ရတနာဃရ သတ္တာဟ</td></tr><tr><td>ကြာသပတေး</td><td>အဇပါလ သတ္တာဟ</td></tr><tr><td>သောကြာ</td><td>မုစလိန္ဒ သတ္တာဟ</td></tr><tr><td>စနေ</td><td>ရာဇာယတန သတ္တာဟ</td></tr></tbody></table></div></details></section>
@@ -317,7 +347,7 @@ License-Reference: /usr/share/common-licenses/GPL-3
 <div class="grid" style="margin-top:12px"><div class="tile"><span class="muted">ရောက်ဆဲဂြိုဟ်စား</span><strong id="a_trMinor">—</strong><span id="a_trMinorDates" class="tiny"></span></div><div class="tile"><span class="muted">ဂြိုဟ်စား ကျန်ရှိချိန်</span><strong id="a_trMinorRemaining">—</strong><span id="a_trMinorNext" class="tiny"></span></div></div>
 <div style="overflow-x:auto;margin-top:12px"><table style="min-width:410px"><thead><tr><th>ဂြိုဟ်အိပ် / စား</th><th>အစ (MST)</th><th>အဆုံးနယ်နိမိတ် (MST)</th></tr></thead><tbody id="a_trMinorRows"></tbody></table></div>
 <p id="a_trMinorStatus" class="tiny" role="status"></p><details><summary>ဂြိုဟ်စား ခွဲတွက်နည်း</summary><p class="tiny">ဂြိုဟ်အိပ်သက်၏ ပြက္ခဒိန်လ စုစုပေါင်းကို ၈ ဖြင့် အညီအမျှစားသည်။ ဂြိုဟ်အိပ်နံမှစ၍ အတည်ပြုခွင်အစဉ်အတိုင်း လှည့်သည်။ ဥပမာ တနင်္ဂနွေ ၆ နှစ် = ၇၂ လ ÷ ၈ = ၉ လစီ။ လဝက်နယ်နိမိတ်ကို ထိုပြက္ခဒိန်လ၏ အမှန်တကယ်ကြာချိန်တစ်ဝက်ဖြင့်ယူသည်။ မွေးရက် သန်းခေါင် ၀၀:၀၀ MST မှ စတင်သည်။ အဆုံးနယ်နိမိတ်သည် နောက်ပိုင်း၏ အစဖြစ်သည်။</p></details><details><summary>တွက်နည်းနှင့် ရင်းမြစ်</summary><p class="tiny">ဂြိုဟ်သက် ၆၊ ၁၅၊ ၈၊ ၁၇၊ ၁၀၊ ၁၉၊ ၁၂၊ ၂၁ နှစ်။ မွေးရက်ကို အစရက်၊ နောက်ကာလအစရက်မတိုင်ခင် နောက်ဆုံးရက်ကို ဆုံးရက်အဖြစ် သတ်မှတ်ထားသည်။ ဖေဖော်ဝါရီ ၂၉ မွေးသူအတွက် ရက်ထပ်မရှိသောနှစ်တွင် ဖေဖော်ဝါရီ ၂၈ ကို နှစ်ပတ်လည်ရက်အဖြစ် ယူထားသည်။</p><p class="tiny"><a href="https://mdn.gov.mm/my/mnmaagunnrnny-chynclraasii">မြန်မာ့ဂုဏ်ရည် ဆယ့်နှစ်လရာသီ (ဂြိုဟ်သက်)</a> · <a href="https://api.asktian.com/systems/mahabote">မွေးနံမှစသော ဂြိုဟ်သက်အစဉ် (မဟာဘုတ်ဖော်ပြချက်)</a></p></details>
-</details><details class="tr-advanced"><summary>သိမ်းထားသော ဇာတာများ</summary><div id="a_trSaved"></div><p class="tiny">ဤ Browser ထဲ၌သာ သိမ်းထားသည်။</p></details><details><summary>လက်ဖြည့်ခွင်နှင့် နေ့သားခွင်မူများ</summary><label class="no-print">နေ့သားသမီး ရွေးချယ်ရန်<select id="a_gridDay"></select></label><p class="tiny">အတည်ပြုထားသော ဌာန ၈ ပါး ခွင်မူ။ ရာဟုကို သီးခြား ရွေးချယ်နိုင်သည်။</p><label>ခွင်ခေါင်းစဉ်<input id="a_gridTitle" placeholder="ဥပမာ — တနင်္ဂနွေသားသမီး"></label><h3 id="a_gridHeading" style="text-align:center;color:var(--accent);margin-top:16px"></h3><div id="a_traditional" class="traditional"></div><div class="flex no-print"><button id="a_clearGrid">အကွက်ရှင်းမည်</button><button class="primary" id="a_saveGrid">ခွင်သိမ်းမည်</button><button onclick="window.print()">ပုံနှိပ်မည်</button></div><p id="a_gridStatus" class="muted" role="status"></p></details>
+</details><details class="tr-advanced"><summary>သိမ်းထားသော ဇာတာများ</summary><div class="v32-search no-print"><label>ဇာတာရှာရန်<input id="v32Search" type="search" placeholder="အမည်၊ မွေးရက်၊ နေ့သား"></label><p id="v32SearchStatus" class="tiny" role="status"></p></div><div id="a_trSaved"></div><p class="tiny">ဤ Browser ထဲ၌သာ သိမ်းထားသည်။</p></details><details><summary>လက်ဖြည့်ခွင်နှင့် နေ့သားခွင်မူများ</summary><label class="no-print">နေ့သားသမီး ရွေးချယ်ရန်<select id="a_gridDay"></select></label><p class="tiny">အတည်ပြုထားသော ဌာန ၈ ပါး ခွင်မူ။ ရာဟုကို သီးခြား ရွေးချယ်နိုင်သည်။</p><label>ခွင်ခေါင်းစဉ်<input id="a_gridTitle" placeholder="ဥပမာ — တနင်္ဂနွေသားသမီး"></label><h3 id="a_gridHeading" style="text-align:center;color:var(--accent);margin-top:16px"></h3><div id="a_traditional" class="traditional"></div><div class="flex no-print"><button id="a_clearGrid">အကွက်ရှင်းမည်</button><button class="primary" id="a_saveGrid">ခွင်သိမ်းမည်</button><button onclick="window.print()">ပုံနှိပ်မည်</button></div><p id="a_gridStatus" class="muted" role="status"></p></details>
 </section>
 </div><div class="screen" data-module="calendar" hidden><section><div class="flex between"><div><span class="muted">မန္တလေး · မြန်မာစံတော်ချိန်</span><h2 id="c_live" style="margin:0;font-variant-numeric:tabular-nums"></h2></div><button class="primary" id="c_today">ယနေ့</button></div><div class="grid three" style="margin-top:12px"><label>ခုနှစ် (ခရစ်နှစ်)<input id="c_year" type="number" min="640" max="2140" step="1"></label><label>လ<select id="c_month"></select></label><label>ပြသည့်ရက်အမျိုးအစား<select id="c_filter"><option value="all">ရက်အားလုံး</option><option value="y">ရက်ရာဇာ</option><option value="p">ပြဿဒါး</option><option value="s">ဥပုသ်နေ့</option><option value="full">လပြည့် / လကွယ်</option></select></label></div><div class="flex" style="margin-top:10px"><button id="c_go">လပြက္ခဒိန်ဖွင့်မည်</button><p class="error" id="c_err" role="alert"></p></div></section>
 <div class="columns"><section><div class="nav"><button id="c_prev" aria-label="ရှေ့လ">‹</button><h2 id="c_heading"></h2><button id="c_next" aria-label="နောက်လ">›</button></div><p class="muted" id="c_monthMyanmar"></p><div id="c_calendar" class="cal"></div><div class="flex" style="margin-top:12px"><span class="pill good">ရက်ရာဇာ</span><span class="pill warn">ပြဿဒါး</span><span class="pill gold">ဥပုသ်</span><span class="tiny">ရက်တစ်ရက်ကို နှိပ်၍ အသေးစိတ်ကြည့်ပါ။</span></div></section>
@@ -326,7 +356,7 @@ License-Reference: /usr/share/common-licenses/GPL-3
 <section><h2>အသုံးပြုပုံနှင့် ရင်းမြစ်</h2><p class="muted">ခရစ်နှစ် ၆၄၀–၂၁၄၀ အတွင်း တစ်လချင်းကြည့်နိုင်သည်။ အပြန်အလှန်တွက်ချက်မှု မကိုက်ညီသော သမိုင်းဝင်ရက်စွဲများကို မအတည်ပြုရဟု ဖော်ပြသည်။ ရက်ရာဇာ၊ ပြဿဒါး၊ မွန်းလွဲပြဿဒါး၊ ဥပုသ်၊ အဖိတ်၊ သမားညိုနှင့် အခြား ရိုးရာရက်များကို mmcal နည်းဖြင့် တွက်သည်။ နေထွက်/နေဝင်ကို မန္တလေး (21.9588°N, 96.0891°E) MST တွက်ချက်ထားပြီး ဒေသတွင်းတောင်တန်းနှင့် မိုးလေဝသကြောင့် လက်တွေ့မြင်ချိန် ကွာနိုင်သည်။</p><details><summary>တွက်နည်းနှင့် ကန့်သတ်ချက်</summary><p class="muted">mmcal (Yan Naing Aye, MIT) နှင့် Astronomy Engine (Don Cross, MIT) ကို ဖိုင်ထဲတွင် ထည့်ထားသည်။ ရက်ကောင်းရက်ဆိုး အဟောကို အာမခံခြင်းမဟုတ်ပါ။ မူကွဲကျမ်းများ၏ အပိုစည်းမျဉ်းများ မထည့်ထားပါ။</p><p><a href="https://yan9a.github.io/mmcal/">mmcal ပြက္ခဒိန်</a> · <a href="https://github.com/yan9a/mmcal">mmcal source</a> · <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a></p></details></section></div><div class="screen" data-module="settings" hidden>
 <section><h2>ဆက်တင်များ</h2><label>အရောင်အသွင်အပြင်<select id="themeSelect"><option value="light">အလင်း</option><option value="dark">အမှောင်</option></select></label><p class="muted" style="margin-top:12px">ဇာတာနှင့် ပြက္ခဒိန် နှစ်ခုစလုံးတွင် တူညီသော အရောင်ပြောင်းလဲမှု သက်ရောက်မည်။</p></section>
 <section><h2>ကမ္ဘာ့နာရီ</h2><label>ထပ်ပြလိုသော မြို့<select id="worldCity"></select></label><div id="settingsWorld"></div><p class="tiny">နိုင်ငံတကာ အချိန်ဇုန်အလိုက် နွေရာသီအချိန်ပြောင်းလဲမှုကို Browser ၏ Time Zone ဒေတာဖြင့် ပြသသည်။ ဇာတာမွေးချိန်နှင့် ပြက္ခဒိန်၏ MST တွက်ချက်မှုကို မပြောင်းလဲပါ။</p></section>
-<section><h2>Offline နှင့် Home Screen</h2><p class="muted">အင်တာနက်ရှိချိန်တွင် Offline ဖွင့်ပါ။ ဤစက်၌ App ဖိုင်ကို သိမ်းထားပြီး လိုင်းပြတ်ချိန် ပြန်ဖွင့်နိုင်ရန် ပြင်ဆင်ပေးမည်။</p><div class="flex" style="margin-top:12px"><button id="offlineEnable" class="primary">Offline ဖွင့်မည်</button><button id="offlineClear">Offline ဖျက်မည်</button></div><p id="offlineStatus" class="muted" role="status" style="margin-top:8px">စစ်ဆေးနေပါသည်။</p><details><summary>iPhone Home Screen ထည့်ရန်</summary><p class="muted">Safari မှာ ဤ Web Link ဖွင့်ပါ။ Share ခလုတ်ကိုနှိပ်ပြီး Add to Home Screen ကို ရွေးပါ။ Home Screen မှ App ကိုဖွင့်ပြီး Offline ဖွင့်မည်ကို ထပ်စစ်ပါ။</p><p class="tiny">ဖုန်း/Browser တစ်ခုချင်းစီအတွက် Offline ကို ဖွင့်ရနိုင်ပါသည်။ Browser က သိုလှောင်ထားသော App ကို ရှင်းလင်းနိုင်ပါသည်။ မျှဝေသုံးသောစက်တွင် Offline ဖျက်ပါ။ ဇာတာသိမ်းထားသော အချက်အလက်များကို Offline ဖျက်ခြင်းက မဖျက်ပါ။</p></details></section><section><h2>App အကြောင်း</h2><p class="muted">အတည်ပြုထားသော ရိုးရာအဋ္ဌလဂ်ခွင်မူ၊ ကောဇာသက်ရောက်၊ ဂြိုဟ်အိပ်၊ ဂြိုဟ်စားနှင့် မြန်မာပြက္ခဒိန်စနစ်များ ပါဝင်သည်။ အဋ္ဌလဂ်မွေးရက် ၁၉၀၀–၂၁၀၀၊ ပြက္ခဒိန် ၆၄၀–၂၁၄၀ အတွင်းဖြစ်သည်။</p><p class="tiny" style="margin-top:8px">V3.1 · Astronomy Engine / mmcal · Internet မလိုဘဲတွက်ချက်နိုင်သော HTML</p></section>
+<section><h2>Offline နှင့် Home Screen</h2><p class="muted">အင်တာနက်ရှိချိန်တွင် Offline ဖွင့်ပါ။ ဤစက်၌ App ဖိုင်ကို သိမ်းထားပြီး လိုင်းပြတ်ချိန် ပြန်ဖွင့်နိုင်ရန် ပြင်ဆင်ပေးမည်။</p><div class="flex" style="margin-top:12px"><button id="offlineEnable" class="primary">Offline ဖွင့်မည်</button><button id="offlineClear">Offline ဖျက်မည်</button></div><p id="offlineStatus" class="muted" role="status" style="margin-top:8px">စစ်ဆေးနေပါသည်။</p><details><summary>iPhone Home Screen ထည့်ရန်</summary><p class="muted">Safari မှာ ဤ Web Link ဖွင့်ပါ။ Share ခလုတ်ကိုနှိပ်ပြီး Add to Home Screen ကို ရွေးပါ။ Home Screen မှ App ကိုဖွင့်ပြီး Offline ဖွင့်မည်ကို ထပ်စစ်ပါ။</p><p class="tiny">ဖုန်း/Browser တစ်ခုချင်းစီအတွက် Offline ကို ဖွင့်ရနိုင်ပါသည်။ Browser က သိုလှောင်ထားသော App ကို ရှင်းလင်းနိုင်ပါသည်။ မျှဝေသုံးသောစက်တွင် Offline ဖျက်ပါ။ ဇာတာသိမ်းထားသော အချက်အလက်များကို Offline ဖျက်ခြင်းက မဖျက်ပါ။</p></details></section><section><h2>App အကြောင်း</h2><p class="muted">အတည်ပြုထားသော ရိုးရာအဋ္ဌလဂ်ခွင်မူ၊ ကောဇာသက်ရောက်၊ ဂြိုဟ်အိပ်၊ ဂြိုဟ်စားနှင့် မြန်မာပြက္ခဒိန်စနစ်များ ပါဝင်သည်။ အဋ္ဌလဂ်မွေးရက် ၁၉၀၀–၂၁၀၀၊ ပြက္ခဒိန် ၆၄၀–၂၁၄၀ အတွင်းဖြစ်သည်။</p><p class="tiny" style="margin-top:8px">V3.2 · Astronomy Engine / mmcal · Internet မလိုဘဲတွက်ချက်နိုင်သော HTML</p></section>
 </div><div class="screen" data-module="buddha" hidden>
 <section class="ref-page"><div class="flex between"><h2>နေ့သားအလိုက် ဘုရားဂုဏ်တော်နှင့် သတ္တာဟ</h2><button type="button" data-screen="home">ပင်မ</button></div>
 <p class="tiny">ပေးထားသော စာမူပါ အစဉ်အတိုင်း ဖော်ပြသည်။ မူလ သတ္တာဟဇယားနှင့် တွက်ချက်မှုကို မပြောင်းထားပါ။</p>
@@ -337,7 +367,7 @@ License-Reference: /usr/share/common-licenses/GPL-3
 </section></div><div class="screen" data-module="raja" hidden><section class="ref-page raja-page"><div class="flex between"><h2>ရာဇာဓိရာဇာ အစီအရင်</h2><button type="button" data-screen="home">ပင်မ</button></div><p class="tiny">ပေးထားသော စာမူကို ဖတ်ရှုနိုင်အောင် စာသားပြန်ကူးထားသည်။ မရှင်းလင်းသော စာလုံးအချို့ကို အမှတ်အသားပြထားပြီး စာလုံးပေါင်းနှင့် ပုဒ်ဖြတ်များကို ဖတ်ရလွယ်အောင် ညှိထားသည်။ ရိုးရာယုံကြည်မှုနှင့် ကျင့်စဉ်ဆိုင်ရာ ဖော်ပြချက်ဖြစ်ပြီး အကျိုးရလဒ်ကို အာမခံခြင်းမဟုတ်ပါ။</p><div class="raja-intro"><p>ဒီအစီအရင်တွေကို အသေအချာ ဖတ်ကြည့်ပါ။ သုံးကြည့်ပါ။ ရာဇာဓိရာဇာဖြစ်စေသော အစီအရင်အဖြစ် သင်ယူခဲ့ရတာကို ချရေးပေးထားတာ ဖြစ်ပါတယ်။ အားလုံး မရရင်တောင် တစ်ခုလောက်တော့ စွဲစွဲမြဲမြဲ လုပ်ကြည့်ကြပေါ့လေ။ သီလလေး တစ်ပါးပဲဖြစ်စေ စင်ကြယ်သူ၊ စိတ်ထားကောင်းသူမျိုး ဖြစ်ခဲ့ရင် အင်မတန် ကြီးမားတဲ့ အာနိသင်ကို ချက်ချင်း တွေ့ရပါလိမ့်မယ်။ ကာလကြာလေ အကျိုးပေး ကြီးမားလေပါပဲ။</p></div><h2>ဌာန ၈ ပါး အလိုက် အစီအရင်</h2><details class="tr-advanced raja-entry"><summary>ပါရိဝါရ — ရေပြည့်အိုး လှူခြင်း</summary><div class="raja-body"><p>ပါရိဝါရအရပ်မှာ — ရေပြည့်အိုး လှူရတယ်။ အဲဒီမှာ ပြည့်ဝခြင်း၊ အေးချမ်းခြင်း နိမိတ်ကို ယူတာဖြစ်လို့ [မူရင်းစာလုံးအချို့ မရှင်းလင်းပါ]။ တကယ့်ကို ရေပြည့်အိုးပဲ သုံးရပါမယ်။</p><p>အဲဒီမှာ လှူမယ်ဆိုရင်တော့ အိုးအရေအတွက်ကို ကမ္မဇိတ်နဲ့ ယူနိုင်ရင် ပိုကောင်းပါတယ်။ ဥပမာ — တနင်္ဂနွေသားသမီးက အောင်ပသဘာကြောင့် အိုးငါးလုံး လှူသင့်တယ်ပေါ့။ ကြာသပတေးသားသမီးက အိုးတစ်လုံး လှူသင့်တယ်ပေါ့။ အိမ်မှာထားရင်တော့ ဘာသာ၊ လူမျိုးဆိုင်ရာ အယူတွေအရ အိုးတစ်လုံး၊ နှစ်လုံးစသဖြင့် ထားရပါတယ်။ အိုးခုနစ်လုံး ထားပါတို့ ဘာတို့နဲ့ ဟာသတွေ လျှောက်မလုပ်ကြပါနဲ့။</p></div></details><details class="tr-advanced raja-entry"><summary>အာယု — ဆန်၊ ဆီ၊ ပဲ လှူခြင်း</summary><div class="raja-body"><p>အာယုအရပ်မှာ — သင့်လျော်ရာ အိုး၊ ခွက်၊ ဘူးတွေနဲ့ ဆန်၊ ဆီ၊ ပဲ အစရှိတာတွေကို ထည့်ပြီး အမြင့်တစ်နေရာမှာ ထားရပါတယ်။ ဒါဟာ အစာရေစာ ပေါများဖို့ ရည်စူးထားတဲ့ သဘောပါပဲ။ နေအိမ်ရဲ့ ဘုရားကျောင်းဆောင်ပေါ်မှာပဲ အာယုအရပ်ကို ရှာပြီး အဲဒီမှာ ထားပြီး ဘုရားကို ကပ်လှူလို့ ရပါတယ်။ သင့်လျော်ရာ ကာလတစ်ခုရောက်ရင်တော့ ဒါတွေကို ယူပြီး သင့်လျော်သလို လှူရပါတယ်။ အဲလို လှူရာမှာ —</p><p>ကိုယ့်ထက် အသက်၊ ဝါ ငယ်သူများ၊ မိမိရဲ့ ဝန်ထမ်းများ၊ မိမိက ကြည့်ရှုစောင့်ရှောက်ရမယ့် ဝတ္တရားရှိသူများကို ပေးလှူခဲ့ရင် — ဒီလို ပေးလှူရင်း မိမိပေါ်ကို သစ္စာရှိသော၊ အလွန်ကူညီစောင့်ရှောက်တတ်သော အခြေအရံ အသိုင်းအဝိုင်းကြီးတစ်ခု ခိုင်ခိုင်မြဲမြဲ ရှိလာစေပါတယ်။</p><p>မိမိထက် သက်ကြီးဝါကြီးများကို ပြန်ကန်တော့ခဲ့ရင် — လူကြီးသူမတွေရဲ့ မေတ္တာဓာတ်ကို အထူး ရစေတတ်ပါတယ်။</p><p>သံဃာတော်များ၊ သီလရှင်များကို ပြန်လှူခဲ့ရင် — သာသနာ့အဆောင်အရောင်ကို ရစေတတ်ပါတယ်။</p><p>မရှိဆင်းရဲသားများကို လှူခဲ့ရင်တော့ အင်မတန် ချမ်းသာကြွယ်ဝစေပါတယ်။ ဒီတော့ … ဘယ်အချိန်မှာ ထားမယ်၊ ဘယ်နှစ်ရက် ထားမယ်၊ ဘယ်သူ့ကို လှူမယ်ဆိုတာတွေဟာ … အခြေအနေ အချိန်အခါပေါ် ချင့်ဆဖို့ပါပဲ။</p><p>ပေးလှူရာမှာ စေတနာ ထက်သန်ပါစေ။ ဥပမာ — ကိုယ်က ဆန်လေး လက်တစ်ဆုပ် ဘူးနဲ့ ထည့်ပြီး အမြင့်တင်ထားတယ်ဆိုရင် ပြန်လှူချိန်မှာ ဆန်အိတ်လိုက် ဝယ်ပြီး ခုနက ဆန်လေး ရောပေးလိုက်လို့ ရပါတယ်။ ဒီနေရာမှာ စေတနာ ထက်သန်လေ အကျိုးပေး ကြီးမားလေပါပဲ။</p></div></details><details class="tr-advanced raja-entry"><summary>နာဂရ — ထီး၊ တံခွန်၊ ဆန်ပေါက်ပေါက်နှင့် ယပ် လှူခြင်း</summary><div class="raja-body"><p>နာဂရအရပ်မှာ — ထီး၊ တံခွန်၊ ကုက္ကား၊ ကြက်လျှာ အစရှိတာတွေကို စိတ်ကြိုက်သာ လှူပါ။ မဖြစ်မနေပါရမှာကတော့ ဆန်ပေါက်ပေါက်နဲ့ ယပ်ပါပဲ။ ချမ်းသာကြွယ်ဝစေပါတယ်။ ဘုန်းတန်ခိုး၊ ဩဇာအာဏာ အထူးကြီးမားစေပါတယ်။ ဆန်ပေါက်ပေါက်နဲ့ ယပ်ကို တွဲရတာကတော့ ဒီအကျိုးပေးတွေကို ရလာချိန်မှာ အပူအပင် ကင်းငြိမ်းပြီး အေးချမ်းစွာ ရယူနိုင်ဖို့ တွဲရတာ ဖြစ်ပါတယ်။</p></div></details><details class="tr-advanced raja-entry"><summary>ဘုမ္မိ — စာအုပ်၊ စာရေးကိရိယာ လှူခြင်း</summary><div class="raja-body"><p>ဘုမ္မိအရပ်မှာ — ဗလာစာအုပ် အပါအဝင် စာရေးကိရိယာတွေ လှူရပါတယ်။ ဒါဟာ မိမိမှာ လျှို့ဝှက် လုပ်ကြံနေတဲ့ ရန်သူတွေ ရှိနေရင် အချိန်မနှောင်းမီ ပေါ်လာစေဖို့ ရည်ရွယ်တာ ဖြစ်ပါတယ်။ ရှေးမင်းများ လက်ထက်က ဘုန်းကြီးကျောင်းတွေမှာ စာပေရေးသားဖို့ ပေရွက်တို့၊ ကန့်ကူဆံတို့ လှူကြတာဟာ ဒီအတွက်ပါပဲ။</p><p>အဲဒီလိုပဲ ဟောဒီဘုမ္မိရပ်မှာ မြင်းဖြူရှင်နတ်၊ ဟနုမာန်မျောက်မင်း အစရှိတဲ့၊ ဘေးရန်တို့ကို ဖြိုဖျက်ပေးတတ်တဲ့ နတ်ရုပ်၊ နတ်ပုံများ ထားရှိ ကိုးကွယ်ရပါတယ်။ အိမ်ထဲမှာပဲ ဖြစ်စေ၊ သက်ဆိုင်ရာ နတ်နန်းမှာပဲ ဖြစ်စေပေါ့။ အဓိကကတော့ ဘုမ္မိအရပ် ဖြစ်ဖို့ပါပဲ။</p></div></details><details class="tr-advanced raja-entry"><summary>ဂဟပတိ — ပလ္လင်၊ နေရာထိုင်ခင်း လှူခြင်း</summary><div class="raja-body"><p>ဂဟပတိအရပ်မှာ — ပလ္လင်၊ နေရာထိုင်၊ ဗိတာန် အစရှိတဲ့ အရာတွေကို လှူရပါတယ်။ ဒီဂဟပတိဟာ မိမိရဲ့ ဘုန်းတန်ခိုးကို အများသိအောင် ထုတ်ပြရတဲ့ နေရာ ဖြစ်တယ်။ ဒါကြောင့် ဒီနေရာမှာ ဒီသဘောတွေပါတဲ့ ပလ္လင်လို အရာတွေ လှူရတာဖြစ်တယ်။ ကျက်သရေ ရှိရမယ်၊ အဆင့်မြင့်ရမယ်၊ ကောင်းမွန်ပြီး စည်းစိမ်ရှိရမယ်ဆိုတဲ့ ဒါနမျိုးကို မိမိ အစွမ်းအလိုက် ပြုရပါတယ်။</p></div></details><details class="tr-advanced raja-entry"><summary>တေဇ — မင်္ဂလာအသုံးအဆောင်များ ထားရှိခြင်း</summary><div class="raja-body"><p>တေဇအရပ်မှာ — ရွှေသား၊ ငွေသား၊ ရတနာ အစရှိတာတွေနဲ့ ဘုန်းတန်ခိုး၊ ကျက်သရေ၊ မင်္ဂလာ၊ ချမ်းသာကြွယ်ဝမှုကို ဖော်ဆောင်တဲ့ အသုံးအဆောင်ပစ္စည်းများ၊ ပန်းချီကားများကို ထားရပါတယ်။ ဒါတွေကို ကိုယ်က မကြာခဏ မြင်တွေ့နေတာ၊ အသုံးပြုနေတာမျိုး ဖြစ်ရပါမယ်။</p><p>တေဇဆိုတာ မိမိရဲ့ ဘုန်းတန်ခိုးအလိုက် ရရှိလာသော အရာတွေကို သုံးဆောင်ခံစားရသော နေရာ ဖြစ်ပါတယ်။ ဥပမာ — ကြာသပတေးသား ကျွန်တော်ဟာ ကျွန်တော့်ကို လာကန်တော့တဲ့ မုန့်လေးကို စားချိန်မှာ အိမ်ခန်းရဲ့ တေဇထောင့်မှာ ထိုင်စားမယ်ပေါ့။ ဒါမျိုးက အမြဲအဆင်ပြေမနေလို့ ခုနက ပြောထားတဲ့ အရာတွေ စီရင်ထားရတာ ဖြစ်ပါတယ်။</p><p>အိမ်ထောင်ဦးစီးဟာ အိမ်ရဲ့ အတွင်းပိုင်း တေဇထောင့်မှာ စာဖတ်ခန်း၊ အနားယူခန်းမျိုး ဖန်တီးထားနိုင်ရင် အကောင်းဆုံးပါ။ ဒါပေမယ့် ဒီနေရာမှာ အရက်တော့ လုံးဝ မသောက်ရပါ။</p><p>ငွေကလပ်၊ ငွေသာက်ရေခွက်၊ ငွေရေခွက်အဖုံး … ဒီသုံးမျိုး တစ်စုံ ပန်းထိမ်မှာ အသေအချာ အပ်ပေးပြီး အလုပ်စားပွဲရဲ့ တေဇအရပ်မှာ ပုံသေထားရှိပြီး အသုံးပြုစေခဲ့တာ … ကိုဗစ်ကာလကို ဖြတ်သန်းရတဲ့ သိန်းထောင်ချီ ချမ်းသာသူဟာ … ခုတော့ သိန်းသောင်းချီ ချမ်းသာနေပါပြီ။</p></div></details><details class="tr-advanced raja-entry"><summary>ဋ္ဌာန — အစားအသောက်များ လှူဒါန်းခြင်း</summary><div class="raja-body"><p>ဋ္ဌာနအရပ်မှာ — ချို၊ ချဉ်၊ ငန် စသဖြင့် အရသာစုံတဲ့၊ ထမင်းဟင်း အကောင်းစားများကို ဆွမ်းချိုင့်အဖြစ် စီစဉ် ပို့ဆောင်တာ၊ အများသူငါကို ကျွေးတာဟာ အလွန်ကောင်းပါတယ်။</p><p>သူဌေးတစ်ယောက်ဟာ သူ့လုပ်ငန်းသဘောအရ မကြာခဏ ဧည့်စာကျွေးရတာမျိုးတွေ ရှိနေတော့ သူ့အိမ်က ကြည့်လို့ ဋ္ဌာနအရပ်မှာ ရှိနေတဲ့ စားသောက်ဆိုင် အကောင်းစား တစ်ခုကို ပုံသေ ရွေးပေးထားလိုက်တာပါပဲ။</p></div></details><details class="tr-advanced raja-entry"><summary>သီရိ — ခရုသင်းနှင့် ရေ အသုံးပြုခြင်း</summary><div class="raja-body"><p>သီရိအရပ်မှာ — ဒီမှာ လုပ်ရမယ့် အစီအရင်တွေအားလုံး၊ ဆောင်ရန် ရှောင်ရန်များ အားလုံးဟာ တေဇအရပ်နဲ့ တထေရာထဲ တူတယ်လို့ သိထားပါ။ ဒါပေမယ့် တကယ်တမ်း အကောင်းဆုံး အစီအရင်ကတော့ ဒီ သီရိအရပ်မှာ ခရုသင်းထဲ ရေထည့်ထားပြီး အဲဒီရေနဲ့ မျက်နှာသစ်တာ၊ ခေါင်းလျှော်တာကို လုပ်ရပါတယ်။</p></div></details></section></div></main><dialog id="houseReader" aria-labelledby="houseReaderTitle" class="house-reader">
 <div class="house-reader-head"><div><h2 id="houseReaderTitle">ဌာန</h2><p id="houseReaderContext"></p></div><button type="button" id="houseReaderClose" aria-label="ပိတ်ရန်">✕ ပိတ်ရန်</button></div>
 <div class="house-reader-content" id="houseReaderContent"></div>
-</dialog><nav class="navbar no-print" aria-label="ပင်မမီနူး"><button data-screen="home" class="active" aria-current="page"><span class="symbol">⌂</span>ပင်မ</button><button data-screen="birth"><span class="symbol">▦</span>အဋ္ဌလဂ်</button><button data-screen="calendar"><span class="symbol">▤</span>ပြက္ခဒိန်</button><button data-screen="settings"><span class="symbol">⚙</span>ဆက်တင်</button></nav><footer>အဋ္ဌလဂ် V3.1</footer><script>/*
+</dialog><nav class="navbar no-print" aria-label="ပင်မမီနူး"><button data-screen="home" class="active" aria-current="page"><span class="symbol">⌂</span>ပင်မ</button><button data-screen="birth"><span class="symbol">▦</span>အဋ္ဌလဂ်</button><button data-screen="calendar"><span class="symbol">▤</span>ပြက္ခဒိန်</button><button data-screen="settings"><span class="symbol">⚙</span>ဆက်တင်</button></nav><footer>အဋ္ဌလဂ် V3.2</footer><script>/*
  MIT
 
 
@@ -2637,6 +2667,17 @@ window.athaV31=Object.freeze({
  },
  anniversary(profile,age){const b=trDateValue(profile?.birth);return b&&Number.isInteger(age)&&age>=0?fmtDate(trAnniv(b,age)):null}
 });
+// V3.2 presentation-only accessors; calculation functions remain untouched.
+window.athaV32=Object.freeze({
+ grid(profile){return Number.isInteger(profile?.natal)&&profile.natal>=0&&profile.natal<8?traditionalPattern(profile.natal):[]},
+ periods(profile){
+  const b=trDateValue(profile?.birth),n=profile?.natal;
+  if(!b||!Number.isInteger(n)||n<0||n>7)return [];
+  return trMajorPeriods(b,n).map(p=>({...p,minor:trMinorPeriods(b,p)}));
+ },
+ refreshSaved(){trSaved()}
+});
+
 
 
 })();</script><script>(function(){
@@ -2912,6 +2953,161 @@ let pending=false;
 new MutationObserver(()=>{if(!pending){pending=true;queueMicrotask(()=>{pending=false;onChart()})}}).observe(root,{childList:true,subtree:true,characterData:true});
 $('a_trName').addEventListener('change',onChart);
 resetNote();renderNotes();onChart();setInterval(liveTick,1000);
+document.addEventListener('atha-v32-restored',()=>{resetNote();renderNotes()});
+
+})();
+</script>
+<script id="v32-script">
+(function(){
+'use strict';
+const api=window.athaV31,extra=window.athaV32;if(!api||!extra)return;
+const $=id=>document.getElementById(id),chartsKey='atha-traditional-charts',notesKey='atha-v31-private-journal';
+const labels=['မူလ','ကောဇာသက်ရောက်','ဂြိုဟ်အိပ်','ဂြိုဟ်စား','နေ့ခွင်'];
+const mm=v=>String(v).replace(/[0-9]/g,d=>'၀၁၂၃၄၅၆၇၈၉'[d]),en=v=>String(v).replace(/[၀-၉]/g,d=>'၀၁၂၃၄၅၆၇၈၉'.indexOf(d));
+const mk=(t,v,c)=>{const e=document.createElement(t);if(v!=null)e.textContent=v;if(c)e.className=c;return e};
+const msg=(el,t)=>el.replaceChildren(mk('p',t,'tiny'));
+const nowMST=()=>new Date(Date.now()+23400000),fmt=d=>d.toISOString().slice(0,10),stamp=d=>mm(new Date(d).toISOString().slice(0,16).replace('T',' '));
+const dateValid=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(+new Date(v+'T00:00:00Z'))&&fmt(new Date(v+'T00:00:00Z'))===v;
+const timeValid=v=>typeof v==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(v);
+const string=(v,max)=>typeof v==='string'&&v.length<=max;
+const validNatal=(birth,n)=>{const w=new Date(birth+'T00:00:00Z').getUTCDay();return w===3?(n===3||n===6):[0,1,2,3,5,7,4][w]===n};
+function readRaw(key){const raw=localStorage.getItem(key);if(raw===null)return [];const a=JSON.parse(raw);if(!Array.isArray(a))throw Error('Invalid data');return a}
+function safeRead(key){try{return readRaw(key)}catch{return []}}
+function chartClean(r){
+ if(!r||typeof r!=='object'||!string(r.id,200)||!r.id||!string(r.trName,300)||!dateValid(r.trDate)||r.trDate<'1900-01-01'||r.trDate>'2100-12-31'||!dateValid(r.trRef)||r.trRef<r.trDate||r.trRef>'2200-12-31'||!string(r.trNatal,1)||!/^\d$/.test(r.trNatal)||!validNatal(r.trDate,Number(r.trNatal)))throw Error('Invalid chart');
+ if(!string(r.trTransit,1)||!/^([0-7])?$/.test(r.trTransit)||!['','3','6'].includes(r.trDayWed)||!timeValid(r.trMinorTime||'00:00'))throw Error('Invalid chart fields');
+ return {id:r.id,trName:r.trName,trDate:r.trDate,trRef:r.trRef,trNatal:r.trNatal,trTransit:r.trTransit,trDayWed:r.trDayWed,trMinorTime:r.trMinorTime||'00:00'};
+}
+function noteClean(r){
+ if(!r||typeof r!=='object'||!string(r.id,200)||!r.id||!string(r.profile,1000)||!dateValid(r.date)||!['',...api.houses].includes(r.house)||!['ယတြာ','ကျင့်စဉ်','မှတ်စု'].includes(r.kind)||!string(r.text,4000)||!r.text.trim()||typeof r.done!=='boolean')throw Error('Invalid note');
+ const p=JSON.parse(r.profile);
+ if(!Array.isArray(p)||p.length!==3||!dateValid(p[0])||!Number.isInteger(p[1])||!validNatal(p[0],p[1])||!string(p[2],300))throw Error('Invalid note profile');
+ return {id:r.id,profile:JSON.stringify(p),date:r.date,house:r.house,kind:r.kind,text:r.text,done:r.done};
+}
+function mergeRecords(existing,incoming,clean){
+ const out=existing.slice(),ids=new Set(out.map(r=>r?.id)),keys=new Set();
+ const fingerprint=r=>{const {id,...fields}=clean(r);return JSON.stringify(fields)};
+ for(const r of existing){try{keys.add(fingerprint(r))}catch{}}
+ let added=0,duplicates=0,collisions=0;
+ for(const raw of incoming){
+  let r=clean(raw),key=fingerprint(r);
+  if(keys.has(key)){duplicates++;continue}
+  if(ids.has(r.id)){collisions++;let i=1,base=r.id.slice(0,175);while(ids.has(base+'-restore-'+i))i++;r={...r,id:base+'-restore-'+i}}
+  out.push(r);ids.add(r.id);keys.add(key);added++;
+ }
+ return {out,added,duplicates,collisions};
+}
+const profileFrom=r=>({name:r.trName.trim(),birth:r.trDate,natal:Number(r.trNatal)});
+const profileLabel=p=>p?(p.name||'အမည်မရှိ')+' · '+mm(p.birth)+' · '+api.days[p.natal]:'ဇာတာမရွေးရသေးပါ';
+function chartProfiles(){return safeRead(chartsKey).flatMap(r=>{try{return [chartClean(r)]}catch{return []}})}
+function fillProfiles(){
+ const a=$('v32PersonA'),b=$('v32PersonB'),prev=[a.value,b.value],current=api.profile(),records=chartProfiles();
+ for(const [i,sel] of [a,b].entries()){
+  sel.replaceChildren();const ph=mk('option','ဇာတာ ရွေးပါ');ph.value='';sel.append(ph);
+  if(current){const o=mk('option','လက်ရှိ — '+profileLabel(current));o.value='current';sel.append(o)}
+  for(const r of records){const opt=mk('option',profileLabel(profileFrom(r)));opt.value='saved:'+r.id;sel.append(opt)}
+  if(Array.from(sel.options).some(o=>o.value===prev[i])&&prev[i])sel.value=prev[i];
+  else sel.value=i===0?(current?'current':records[0]?'saved:'+records[0].id:''):(records.find(r=>'saved:'+r.id!==a.value)?'saved:'+records.find(r=>'saved:'+r.id!==a.value).id:'');
+ }
+}
+function chosen(v){if(v==='current')return api.profile();const r=chartProfiles().find(r=>'saved:'+r.id===v);return r?profileFrom(r):null}
+function grid(p,active){
+ const div=mk('div',null,'pattern-grid');
+ for(const h of extra.grid(p)){const cell=mk('div',h,'tr-cell'+(h&&h===active?' v32-active':''));div.append(cell)}return div;
+}
+function compare(){
+ const out=$('v32CompareResult'),a=chosen($('v32PersonA').value),b=chosen($('v32PersonB').value),date=$('v32CompareDate').value,time=$('v32CompareTime').value||'00:00';
+ if(!a||!b){msg(out,'ဇာတာနှစ်ခု ရွေးပါ။ ဒုတိယဇာတာမရှိသေးလျှင် မူလဇာတာကို သိမ်းပြီး နောက်တစ်ဦး ဖြည့်နိုင်ပါသည်။');return}
+ if(JSON.stringify(a)===JSON.stringify(b)){msg(out,'ကွဲပြားသော ဇာတာနှစ်ခု ရွေးပါ။');return}
+ const snaps=[api.snapshot(a,date,time),api.snapshot(b,date,time)];
+ if(!snaps[0]||!snaps[1]){msg(out,'တွက်ရက်သည် ဇာတာနှစ်ဦးလုံး၏ မွေးရက်ထက် မစောရပါ။');return}
+ out.replaceChildren(mk('p',mm(date+' '+time)+' MST','tiny'));
+ for(let i=0;i<5;i++){
+  const same=snaps[0].house[i]&&snaps[0].house[i]===snaps[1].house[i];out.append(mk('h3',labels[i]+(same?' · ဌာနတူ':'') ,'v32-result-title'));
+  const pair=mk('div',null,'v32-pair');
+  [a,b].forEach((p,j)=>{const card=mk('article');const n=snaps[j].planets[i],h=snaps[j].house[i];card.append(mk('h4',profileLabel(p)),mk('p',n==null?'ကာလပြင်ပ':api.days[n]+' · '+h),grid(p,h));pair.append(card)});
+  out.append(pair);
+ }
+}
+function compareTime(){
+ const out=$('v32TimeResult'),p=api.profile(),dates=['v32Past','v32Present','v32Future'].map(id=>$(id).value),time=$('v32TimeOfDay').value||'00:00';
+ if(!p){msg(out,'မွေးရက်နှင့် မွေးနံ ဖြည့်ပါ။');return}
+ if(!dates.every(dateValid)||!(dates[0]<=dates[1]&&dates[1]<=dates[2])){msg(out,'အတိတ်၊ ပစ္စုပ္ပန်၊ အနာဂတ် ရက်စွဲများကို အစဉ်လိုက် ရွေးပါ။');return}
+ const snaps=dates.map(d=>api.snapshot(p,d,time));out.replaceChildren(mk('p',profileLabel(p)+' · '+mm(time)+' MST','tiny'));
+ const wrap=mk('div',null,'v31-scroll'),table=mk('table');table.style.minWidth='490px';
+ const head=mk('thead'),hr=mk('tr');hr.append(mk('th','ခွင်'));dates.forEach((d,i)=>hr.append(mk('th',['အတိတ်','ပစ္စုပ္ပန်','အနာဂတ်'][i]+' · '+mm(d))));head.append(hr);table.append(head);
+ const body=mk('tbody');labels.forEach((label,i)=>{const row=mk('tr');row.append(mk('th',label));snaps.forEach(s=>row.append(mk('td',s?.house[i]?api.days[s.planets[i]]+' · '+s.house[i]:'—')));body.append(row)});table.append(body);wrap.append(table);out.append(wrap);
+}
+function renderLife(){
+ const p=api.profile(),out=$('v32LifeResult');if(!p){msg(out,'မွေးရက်နှင့် မွေးနံ ဖြည့်ပါ။');return}
+ const now=nowMST(),at=+now,live=api.snapshot(p,fmt(now),now.toISOString().slice(11,16));
+ out.replaceChildren(mk('p',profileLabel(p)+(live?' · ရောက်ဆဲအသက် '+mm(live.age+1)+' နှစ်':''),'tiny'));
+ const periods=extra.periods(p);const chart=mk('div');
+ for(const period of periods){
+  const d=mk('details',null,'v32-life-item'+(at>=+period.begin&&at<+period.end?' v32-current':''));
+  const summary=mk('summary',api.days[period.n]+' ဂြိုဟ်အိပ် · အသက် '+mm(period.first+1)+'–'+mm(period.last)+' · '+mm(fmt(period.begin))+' မှ '+mm(fmt(period.end))+' မတိုင်မီ');d.append(summary);
+  const list=mk('ol');for(const q of period.minor){const s=api.snapshot(p,fmt(q.begin),q.begin.toISOString().slice(11,19));const li=mk('li',api.days[q.n]+' · '+(s?.house[3]||'—')+' · '+stamp(q.begin)+' မှ '+stamp(q.end)+(at>=+q.begin&&at<+q.end?' (ရောက်ဆဲ)':''));list.append(li)}d.append(list);if(at>=+period.begin&&at<+period.end)d.open=true;chart.append(d);
+ }
+ out.append(mk('h3','ဂြိုဟ်အိပ် / ဂြိုဟ်စား အစဉ်','v32-result-title'),chart);
+ const detail=mk('details',null,'v32-life-item');detail.append(mk('summary','ရောက်ဆဲအသက် ၁–၁၀၈ နှစ် အလိုက် ဇယား'));
+ const wrap=mk('div',null,'v31-scroll'),table=mk('table');table.style.minWidth='650px';
+ const head=mk('thead'),hr=mk('tr');['အသက်','မွေးနေ့နှစ်ပတ်လည်','ကောဇာ','ဂြိုဟ်အိပ်','ဂြိုဟ်စား','နေ့ခွင်'].forEach(h=>hr.append(mk('th',h)));head.append(hr);table.append(head);
+ const body=mk('tbody');for(let age=0;age<108;age++){const date=api.anniversary(p,age),s=api.snapshot(p,date,'00:00'),row=mk('tr',null,live?.age===age?'v32-current':'');row.append(mk('td',mm(age+1)),mk('td',mm(date)));for(let i=1;i<5;i++)row.append(mk('td',s?.house[i]||'—'));body.append(row)}table.append(body);wrap.append(table);detail.append(wrap);out.append(detail);
+}
+const today=nowMST(),ref=api.reference();$('v32CompareDate').value=ref.date||fmt(today);$('v32CompareTime').value=ref.time||'00:00';$('v32TimeOfDay').value=today.toISOString().slice(11,16);
+function shifted(d,n){const y=d.getUTCFullYear()+n,m=d.getUTCMonth(),max=new Date(Date.UTC(y,m+1,0)).getUTCDate();return fmt(new Date(Date.UTC(y,m,Math.min(max,d.getUTCDate()))))}
+$('v32Past').value=shifted(today,-1);$('v32Present').value=fmt(today);$('v32Future').value=shifted(today,1);
+$('v32CompareGo').onclick=compare;$('v32TimeGo').onclick=compareTime;$('v32LifeGo').onclick=renderLife;
+$('v32Compare').addEventListener('toggle',()=>{if($('v32Compare').open)fillProfiles()});
+const saved=$('a_trSaved'),search=$('v32Search');
+function filterSaved(){
+ const terms=en(search.value.trim().toLowerCase()).split(/\s+/).filter(Boolean);let visible=0,total=0;
+ for(const row of saved.querySelectorAll('.saved')){total++;const label=en(row.querySelector('span')?.textContent.toLowerCase()||'');const show=terms.every(t=>label.includes(t));row.classList.toggle('v32-filtered',!show);if(show)visible++}
+ $('v32SearchStatus').textContent=mm(visible)+' / '+mm(total)+' ဇာတာ';
+}
+search.oninput=filterSaved;
+new MutationObserver(()=>{filterSaved();fillProfiles();refreshBackupCounts()}).observe(saved,{childList:true,subtree:true});
+function refreshBackupCounts(){$('v32BackupCounts').textContent='ဇာတာ '+mm(safeRead(chartsKey).length)+' ခု · မှတ်စု '+mm(safeRead(notesKey).length)+' ခု'}
+let pending=null;const status=$('v32BackupStatus'),fileInput=$('v32BackupFile'),merge=$('v32BackupMerge');
+$('v32Backup').addEventListener('toggle',()=>{if($('v32Backup').open)refreshBackupCounts()});
+$('v32BackupSave').onclick=()=>{
+ try{
+ const charts=readRaw(chartsKey).map(chartClean),notes=readRaw(notesKey).map(noteClean);
+ const data={format:'atha-backup-v1',createdAt:new Date().toISOString(),charts,notes};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=mk('a');a.href=url;a.download='Athalg_Backup_'+fmt(nowMST())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ status.textContent='Backup ဖိုင်ထုတ်ရန် တောင်းဆိုပြီးပါပြီ။ Safari Downloads တွင် စစ်ပါ။';refreshBackupCounts();
+ }catch(e){status.textContent='Backup မထုတ်နိုင်ပါ။ မူလမှတ်တမ်းများကို မပြောင်းလဲပါ။'}
+};
+$('v32BackupChoose').onclick=()=>{fileInput.value='';fileInput.click()};
+fileInput.onchange=async()=>{
+ pending=null;merge.hidden=true;const f=fileInput.files?.[0];if(!f)return;
+ try{
+ if(f.size>15*1024*1024)throw Error('Large');
+ const data=JSON.parse(await f.text());
+ if(data?.format!=='atha-backup-v1'||!Array.isArray(data.charts)||!Array.isArray(data.notes)||data.charts.length>10000||data.notes.length>20000)throw Error('Format');
+ pending={charts:data.charts.map(chartClean),notes:data.notes.map(noteClean)};
+ const a=mergeRecords(readRaw(chartsKey),pending.charts,chartClean),b=mergeRecords(readRaw(notesKey),pending.notes,noteClean);
+ status.textContent='ဖိုင်စစ်ပြီး — ဇာတာ '+mm(a.added)+' ခု၊ မှတ်စု '+mm(b.added)+' ခု ထပ်မည်။ တူပြီးသား '+mm(a.duplicates+b.duplicates)+' ခု ကျော်မည်။ ID တိုက်ဆိုင်မှု '+mm(a.collisions+b.collisions)+' ခုကို ID အသစ်ဖြင့် သိမ်းမည်။';merge.hidden=false;
+ }catch(e){pending=null;status.textContent='Backup ဖိုင် မမှန်ကန်ပါ သို့မဟုတ် ဖတ်၍မရပါ။ မည်သည့် ဒေတာမှ မပြောင်းလဲပါ။'}
+};
+merge.onclick=()=>{
+ if(!pending)return;
+ let oldC,oldN,started=false;
+ try{
+ const a=mergeRecords(readRaw(chartsKey),pending.charts,chartClean),b=mergeRecords(readRaw(notesKey),pending.notes,noteClean);
+ oldC=localStorage.getItem(chartsKey);oldN=localStorage.getItem(notesKey);started=true;
+ localStorage.setItem(chartsKey,JSON.stringify(a.out));localStorage.setItem(notesKey,JSON.stringify(b.out));
+ pending=null;merge.hidden=true;
+ status.textContent='Restore အောင်မြင်ပါပြီ။ ဇာတာ '+mm(a.added)+' ခု၊ မှတ်စု '+mm(b.added)+' ခု ပေါင်းထည့်ပြီးပါပြီ။';
+ try{extra.refreshSaved();document.dispatchEvent(new Event('atha-v32-restored'));refreshBackupCounts();fillProfiles()}catch{status.textContent+=' စာရင်းအသစ်ပေါ်ရန် Refresh လုပ်နိုင်ပါသည်။'}
+ }catch(e){
+ if(started){try{oldC===null?localStorage.removeItem(chartsKey):localStorage.setItem(chartsKey,oldC);oldN===null?localStorage.removeItem(notesKey):localStorage.setItem(notesKey,oldN);status.textContent='Restore မပြီးပါ။ မူလဒေတာကို ပြန်ထားပြီးပါပြီ။'}catch{status.textContent='Restore မပြီးပါ။ သိုလှောင်မှု ပြန်စစ်ရန်လိုပါသည်။ Backup ဖိုင်ကို မဖျက်ပါနှင့်။'}}
+ else status.textContent='Restore မပြီးပါ။ မူလဒေတာကို မပြောင်းလဲပါ။';
+ }
+};
+let scheduled=false;new MutationObserver(()=>{if(!scheduled){scheduled=true;queueMicrotask(()=>{scheduled=false;fillProfiles()})}}).observe($('a_trFive'),{childList:true,subtree:true,characterData:true});
+$('a_trName').addEventListener('change',fillProfiles);
+fillProfiles();filterSaved();refreshBackupCounts();
 })();
 </script>
 </body></html>
