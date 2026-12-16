@@ -1,7 +1,7 @@
 /* Static UI only. Never caches user profile or saved charts. Offline access is opt-in. */
 const ROOT=new URL('./',self.registration.scope).href;
 const PREFIX='myanmar-astro-suite-offline::'+ROOT+'::';
-const CACHE=PREFIX+'v2.6';
+const CACHE=PREFIX+'v3.0';
 const APP_URL=ROOT;
 let disabled=false;
 const assets=['manifest.webmanifest','icon-192.png','icon-512.png'].map(p=>new URL(p,ROOT).href);
