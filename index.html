@@ -287,7 +287,26 @@ License-Reference: /usr/share/common-licenses/GPL-3
 #v32Tools [hidden],#a_trSaved .v32-filtered{display:none!important}
 @media(max-width:340px){.v32-pair{grid-template-columns:1fr}}
 </style>
-</head><body><header class="app-head"><div class="wrap"><div class="brand"><div class="mark">✥</div><div><h1>အဋ္ဌလဂ်</h1><small>မန္တလေး · V3.2</small></div></div><button id="hubTheme"></button></div></header><main><div class="screen" data-module="home">
+<style id="v33-pali-style">
+.v33-switch{display:flex;gap:8px;margin:9px 0 13px}.v33-switch button{flex:1;min-height:44px;line-height:1.7;padding:7px 5px}
+.v33-switch button[aria-pressed="true"]{background:#12453e;color:#fff;border-color:#12453e}
+#a_trFive.v33-pali-mode .tr-cell[data-v33-pali]{font-size:0;line-height:0;white-space:nowrap}
+#a_trFive.v33-pali-mode .tr-cell[data-v33-pali]::before{content:attr(data-v33-pali);display:block;font-size:clamp(10px,2.6vw,17px);line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;text-align:center;max-width:100%;min-width:0}
+#a_trFive.v33-pali-mode .tr-cell[data-v33-house="သီရိ"]::before{font-size:clamp(8px,2.15vw,15px);line-height:1.35}
+.v33-standalone{margin:13px 0;padding:12px;border:1px solid var(--line);border-radius:12px}
+.v33-standalone summary{font-weight:700;line-height:1.8;color:var(--accent)}
+.v33-standalone label{margin:10px 0}
+#v33Preview{width:100%;max-width:420px;box-sizing:border-box;grid-template-rows:repeat(3,minmax(0,1fr));margin:12px auto}
+#v33Preview .tr-cell{flex-direction:column;gap:5px;min-height:0;white-space:normal;overflow-wrap:anywhere}
+#v33Preview button.tr-cell{height:100%;width:100%;min-height:0;border-radius:0;border:1px solid #b62f2b;background:#fff;color:#182d66;box-sizing:border-box;box-shadow:none;cursor:pointer}
+#v33Preview button.tr-cell:active{background:#e0eee7}
+#v33Preview .v33-preview-house{color:#b32b2b;font-size:clamp(10px,3vw,15px);font-weight:700;line-height:1.65}
+#v33Preview .v33-pali-text{font-size:clamp(11px,3vw,16px);line-height:1.65;white-space:pre-line;font-weight:700}
+#v33Preview .v33-center{font-size:clamp(10px,3vw,15px);color:#12453e;font-weight:700;line-height:1.7}
+.v33-reader-pali .v33-pali-text{font-size:20px;font-weight:700;white-space:pre-line;color:var(--accent)}
+@media(max-width:340px){#a_trFive.v33-pali-mode .tr-cell[data-v33-pali]::before{font-size:16px}}
+</style>
+</head><body><header class="app-head"><div class="wrap"><div class="brand"><div class="mark">✥</div><div><h1>အဋ္ဌလဂ်</h1><small>မန္တလေး · V3.3</small></div></div><button id="hubTheme"></button></div></header><main><div class="screen" data-module="home">
 <section class="home-hero"><div class="hero-mark" aria-hidden="true">✥</div><h2>အဋ္ဌလဂ်</h2><p class="muted" id="homeDate"></p><div class="clock" id="homeClock"></div><p id="homeLunar"></p><div id="homeFlags" class="flex"></div></section>
 <div class="home-tiles">
 <button class="home-tile" data-screen="birth"><span class="glyph">▦</span><strong>အဋ္ဌလဂ်ဗေဒင်</strong><span class="muted">မူလ၊ ကောဇာ၊ ဂြိုဟ်အိပ်၊ ဂြိုဟ်စား၊ နေ့ခွင်</span></button>
@@ -307,9 +326,9 @@ License-Reference: /usr/share/common-licenses/GPL-3
 <details class="tr-advanced"><summary>တွက်ရက် ပြောင်းရန် <span id="a_trRefSummary"></span></summary><div class="tr-inputs"><label>တွက်ရက်<input id="a_trRef" type="date" min="1900-01-01" max="2200-12-31"></label><label>တွက်ချိန် (MST)<input type="time" id="a_trMinorTime" value="00:00"></label><div class="flex"><button id="a_trToday">ယခုအချိန်</button></div></div></details>
 </div>
 <p id="a_trAge" class="tr-age muted" role="status"></p>
-<p class="house-guide no-print">ခွင်ထဲရှိ ဌာနနာမည်ကို နှိပ်၍ ဘုရားဂုဏ်တော်၊ ယတြာ၊ ကျင့်စဉ်နှင့် အစီအရင်များကို တစ်နေရာတည်းတွင် ဖတ်ရှုပါ။</p><div class="compare-grids" id="a_trFive" style="scroll-margin-top:120px"><div><h3>မူလ</h3><div id="a_trNatalName" class="pattern-name"></div><div class="pattern-grid" id="a_trNatalGrid"></div></div><div><h3>ကောဇာသက်ရောက်</h3><div id="a_trTransitName" class="pattern-name"></div><div class="pattern-grid" id="a_trTransitGrid"></div></div><div><h3>ဂြိုဟ်အိပ်</h3><div id="a_trSleepName" class="pattern-name"></div><div class="pattern-grid" id="a_trSleepGrid"></div></div><div><h3>ဂြိုဟ်စား</h3><div id="a_trEatName" class="pattern-name"></div><div class="pattern-grid" id="a_trEatGrid"></div></div><div><h3>နေ့ခွင်</h3><div id="a_trDayName" class="pattern-name"></div><div class="pattern-grid" id="a_trDayGrid"></div></div></div>
+<p class="house-guide no-print">ခွင်ထဲရှိ ဌာနနာမည်ကို နှိပ်၍ ဘုရားဂုဏ်တော်၊ ယတြာ၊ ကျင့်စဉ်နှင့် အစီအရင်များကို တစ်နေရာတည်းတွင် ဖတ်ရှုပါ။</p><div class="v33-switch no-print" role="group" aria-label="ခွင်ဖော်ပြချက် ရွေးရန်"><button type="button" data-v33-mode="house" aria-pressed="true">မူလဌာနခွင်</button><button type="button" data-v33-mode="pali" aria-pressed="false">ပါဠိခွင်</button></div><div class="compare-grids" id="a_trFive" style="scroll-margin-top:120px"><div><h3>မူလ</h3><div id="a_trNatalName" class="pattern-name"></div><div class="pattern-grid" id="a_trNatalGrid"></div></div><div><h3>ကောဇာသက်ရောက်</h3><div id="a_trTransitName" class="pattern-name"></div><div class="pattern-grid" id="a_trTransitGrid"></div></div><div><h3>ဂြိုဟ်အိပ်</h3><div id="a_trSleepName" class="pattern-name"></div><div class="pattern-grid" id="a_trSleepGrid"></div></div><div><h3>ဂြိုဟ်စား</h3><div id="a_trEatName" class="pattern-name"></div><div class="pattern-grid" id="a_trEatGrid"></div></div><div><h3>နေ့ခွင်</h3><div id="a_trDayName" class="pattern-name"></div><div class="pattern-grid" id="a_trDayGrid"></div></div></div>
 <p class="tiny">ခွင် ၅ ခုလုံး၏ ဌာနနေရာသည် မူလမွေးနံခွင်အတိုင်း တူညီသည်။ ခေါင်းစဉ်တွင် သက်ဆိုင်ရာဂြိုဟ်နံနှင့် မူလခွင်အရ သက်ရောက်ဌာနကို ပြသည်။ ဗုဒ္ဓဟူးနေ့ မွန်းတည့်မှ ရာဟုဟု ယူထားသည်။</p>
-<div class="v31-tools no-print">
+<details class="v33-standalone"><summary>နေ့သား ၈ မျိုး ပါဠိခွင် သီးသန့်ကြည့်ရန်</summary><label>နေ့သားရွေးပါ<select id="v33Weekday"></select></label><p class="tiny">ဌာန ၈ ပါးအလိုက် အတည်ပြုထားသော ပါဠိစာသားများ။ အကွက်ကို နှိပ်၍ အသေးစိတ်ဖတ်နိုင်သည်။</p><div class="pattern-grid" id="v33Preview"></div></details><div class="v31-tools no-print">
 <section class="v31-card" id="v31Overlap"><h2>ခွင် ၅ မျိုး ထပ်တူကျမှု</h2><p class="tiny">ရွေးထားသော တွက်ရက်နှင့် တွက်ချိန်အရ သက်ရောက်ဌာန တူနေသော ခွင်များ။</p><div id="v31OverlapBody" role="status">မွေးရက် ဖြည့်ပါ။</div></section>
 <section class="v31-card" id="v31Timer"><h2>သက်ရောက်အပြောင်းအလဲ နာရီ</h2><p class="tiny">လက်ရှိမြန်မာစံတော်ချိန် (MST) အရ တိုက်ရိုက်ပြသည်။ ရွေးထားသော တွက်ရက်ကို မပြောင်းပါ။</p><p id="v31Now" class="v31-now"></p><div id="v31TimerBody"></div></section>
 <details class="v31-card" id="v31Forecast"><summary>အနာဂတ်သက်ရောက် ပြက္ခဒိန်</summary><p class="tiny">မူလနည်းအရ ရက်စွဲတစ်ခုချင်း တွက်ချက်ပြသည်။ လစဉ်ပြမှုတွင် လတစ်လ၏ ပထမရက်၊ နှစ်စဉ်ပြမှုတွင် မွေးနေ့နှစ်ပတ်လည်ရက်ကို အခြေခံသည်။</p>
@@ -356,7 +375,7 @@ License-Reference: /usr/share/common-licenses/GPL-3
 <section><h2>အသုံးပြုပုံနှင့် ရင်းမြစ်</h2><p class="muted">ခရစ်နှစ် ၆၄၀–၂၁၄၀ အတွင်း တစ်လချင်းကြည့်နိုင်သည်။ အပြန်အလှန်တွက်ချက်မှု မကိုက်ညီသော သမိုင်းဝင်ရက်စွဲများကို မအတည်ပြုရဟု ဖော်ပြသည်။ ရက်ရာဇာ၊ ပြဿဒါး၊ မွန်းလွဲပြဿဒါး၊ ဥပုသ်၊ အဖိတ်၊ သမားညိုနှင့် အခြား ရိုးရာရက်များကို mmcal နည်းဖြင့် တွက်သည်။ နေထွက်/နေဝင်ကို မန္တလေး (21.9588°N, 96.0891°E) MST တွက်ချက်ထားပြီး ဒေသတွင်းတောင်တန်းနှင့် မိုးလေဝသကြောင့် လက်တွေ့မြင်ချိန် ကွာနိုင်သည်။</p><details><summary>တွက်နည်းနှင့် ကန့်သတ်ချက်</summary><p class="muted">mmcal (Yan Naing Aye, MIT) နှင့် Astronomy Engine (Don Cross, MIT) ကို ဖိုင်ထဲတွင် ထည့်ထားသည်။ ရက်ကောင်းရက်ဆိုး အဟောကို အာမခံခြင်းမဟုတ်ပါ။ မူကွဲကျမ်းများ၏ အပိုစည်းမျဉ်းများ မထည့်ထားပါ။</p><p><a href="https://yan9a.github.io/mmcal/">mmcal ပြက္ခဒိန်</a> · <a href="https://github.com/yan9a/mmcal">mmcal source</a> · <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a></p></details></section></div><div class="screen" data-module="settings" hidden>
 <section><h2>ဆက်တင်များ</h2><label>အရောင်အသွင်အပြင်<select id="themeSelect"><option value="light">အလင်း</option><option value="dark">အမှောင်</option></select></label><p class="muted" style="margin-top:12px">ဇာတာနှင့် ပြက္ခဒိန် နှစ်ခုစလုံးတွင် တူညီသော အရောင်ပြောင်းလဲမှု သက်ရောက်မည်။</p></section>
 <section><h2>ကမ္ဘာ့နာရီ</h2><label>ထပ်ပြလိုသော မြို့<select id="worldCity"></select></label><div id="settingsWorld"></div><p class="tiny">နိုင်ငံတကာ အချိန်ဇုန်အလိုက် နွေရာသီအချိန်ပြောင်းလဲမှုကို Browser ၏ Time Zone ဒေတာဖြင့် ပြသသည်။ ဇာတာမွေးချိန်နှင့် ပြက္ခဒိန်၏ MST တွက်ချက်မှုကို မပြောင်းလဲပါ။</p></section>
-<section><h2>Offline နှင့် Home Screen</h2><p class="muted">အင်တာနက်ရှိချိန်တွင် Offline ဖွင့်ပါ။ ဤစက်၌ App ဖိုင်ကို သိမ်းထားပြီး လိုင်းပြတ်ချိန် ပြန်ဖွင့်နိုင်ရန် ပြင်ဆင်ပေးမည်။</p><div class="flex" style="margin-top:12px"><button id="offlineEnable" class="primary">Offline ဖွင့်မည်</button><button id="offlineClear">Offline ဖျက်မည်</button></div><p id="offlineStatus" class="muted" role="status" style="margin-top:8px">စစ်ဆေးနေပါသည်။</p><details><summary>iPhone Home Screen ထည့်ရန်</summary><p class="muted">Safari မှာ ဤ Web Link ဖွင့်ပါ။ Share ခလုတ်ကိုနှိပ်ပြီး Add to Home Screen ကို ရွေးပါ။ Home Screen မှ App ကိုဖွင့်ပြီး Offline ဖွင့်မည်ကို ထပ်စစ်ပါ။</p><p class="tiny">ဖုန်း/Browser တစ်ခုချင်းစီအတွက် Offline ကို ဖွင့်ရနိုင်ပါသည်။ Browser က သိုလှောင်ထားသော App ကို ရှင်းလင်းနိုင်ပါသည်။ မျှဝေသုံးသောစက်တွင် Offline ဖျက်ပါ။ ဇာတာသိမ်းထားသော အချက်အလက်များကို Offline ဖျက်ခြင်းက မဖျက်ပါ။</p></details></section><section><h2>App အကြောင်း</h2><p class="muted">အတည်ပြုထားသော ရိုးရာအဋ္ဌလဂ်ခွင်မူ၊ ကောဇာသက်ရောက်၊ ဂြိုဟ်အိပ်၊ ဂြိုဟ်စားနှင့် မြန်မာပြက္ခဒိန်စနစ်များ ပါဝင်သည်။ အဋ္ဌလဂ်မွေးရက် ၁၉၀၀–၂၁၀၀၊ ပြက္ခဒိန် ၆၄၀–၂၁၄၀ အတွင်းဖြစ်သည်။</p><p class="tiny" style="margin-top:8px">V3.2 · Astronomy Engine / mmcal · Internet မလိုဘဲတွက်ချက်နိုင်သော HTML</p></section>
+<section><h2>Offline နှင့် Home Screen</h2><p class="muted">အင်တာနက်ရှိချိန်တွင် Offline ဖွင့်ပါ။ ဤစက်၌ App ဖိုင်ကို သိမ်းထားပြီး လိုင်းပြတ်ချိန် ပြန်ဖွင့်နိုင်ရန် ပြင်ဆင်ပေးမည်။</p><div class="flex" style="margin-top:12px"><button id="offlineEnable" class="primary">Offline ဖွင့်မည်</button><button id="offlineClear">Offline ဖျက်မည်</button></div><p id="offlineStatus" class="muted" role="status" style="margin-top:8px">စစ်ဆေးနေပါသည်။</p><details><summary>iPhone Home Screen ထည့်ရန်</summary><p class="muted">Safari မှာ ဤ Web Link ဖွင့်ပါ။ Share ခလုတ်ကိုနှိပ်ပြီး Add to Home Screen ကို ရွေးပါ။ Home Screen မှ App ကိုဖွင့်ပြီး Offline ဖွင့်မည်ကို ထပ်စစ်ပါ။</p><p class="tiny">ဖုန်း/Browser တစ်ခုချင်းစီအတွက် Offline ကို ဖွင့်ရနိုင်ပါသည်။ Browser က သိုလှောင်ထားသော App ကို ရှင်းလင်းနိုင်ပါသည်။ မျှဝေသုံးသောစက်တွင် Offline ဖျက်ပါ။ ဇာတာသိမ်းထားသော အချက်အလက်များကို Offline ဖျက်ခြင်းက မဖျက်ပါ။</p></details></section><section><h2>App အကြောင်း</h2><p class="muted">အတည်ပြုထားသော ရိုးရာအဋ္ဌလဂ်ခွင်မူ၊ ကောဇာသက်ရောက်၊ ဂြိုဟ်အိပ်၊ ဂြိုဟ်စားနှင့် မြန်မာပြက္ခဒိန်စနစ်များ ပါဝင်သည်။ အဋ္ဌလဂ်မွေးရက် ၁၉၀၀–၂၁၀၀၊ ပြက္ခဒိန် ၆၄၀–၂၁၄၀ အတွင်းဖြစ်သည်။</p><p class="tiny" style="margin-top:8px">V3.3 · Astronomy Engine / mmcal · Internet မလိုဘဲတွက်ချက်နိုင်သော HTML</p></section>
 </div><div class="screen" data-module="buddha" hidden>
 <section class="ref-page"><div class="flex between"><h2>နေ့သားအလိုက် ဘုရားဂုဏ်တော်နှင့် သတ္တာဟ</h2><button type="button" data-screen="home">ပင်မ</button></div>
 <p class="tiny">ပေးထားသော စာမူပါ အစဉ်အတိုင်း ဖော်ပြသည်။ မူလ သတ္တာဟဇယားနှင့် တွက်ချက်မှုကို မပြောင်းထားပါ။</p>
@@ -367,7 +386,7 @@ License-Reference: /usr/share/common-licenses/GPL-3
 </section></div><div class="screen" data-module="raja" hidden><section class="ref-page raja-page"><div class="flex between"><h2>ရာဇာဓိရာဇာ အစီအရင်</h2><button type="button" data-screen="home">ပင်မ</button></div><p class="tiny">ပေးထားသော စာမူကို ဖတ်ရှုနိုင်အောင် စာသားပြန်ကူးထားသည်။ မရှင်းလင်းသော စာလုံးအချို့ကို အမှတ်အသားပြထားပြီး စာလုံးပေါင်းနှင့် ပုဒ်ဖြတ်များကို ဖတ်ရလွယ်အောင် ညှိထားသည်။ ရိုးရာယုံကြည်မှုနှင့် ကျင့်စဉ်ဆိုင်ရာ ဖော်ပြချက်ဖြစ်ပြီး အကျိုးရလဒ်ကို အာမခံခြင်းမဟုတ်ပါ။</p><div class="raja-intro"><p>ဒီအစီအရင်တွေကို အသေအချာ ဖတ်ကြည့်ပါ။ သုံးကြည့်ပါ။ ရာဇာဓိရာဇာဖြစ်စေသော အစီအရင်အဖြစ် သင်ယူခဲ့ရတာကို ချရေးပေးထားတာ ဖြစ်ပါတယ်။ အားလုံး မရရင်တောင် တစ်ခုလောက်တော့ စွဲစွဲမြဲမြဲ လုပ်ကြည့်ကြပေါ့လေ။ သီလလေး တစ်ပါးပဲဖြစ်စေ စင်ကြယ်သူ၊ စိတ်ထားကောင်းသူမျိုး ဖြစ်ခဲ့ရင် အင်မတန် ကြီးမားတဲ့ အာနိသင်ကို ချက်ချင်း တွေ့ရပါလိမ့်မယ်။ ကာလကြာလေ အကျိုးပေး ကြီးမားလေပါပဲ။</p></div><h2>ဌာန ၈ ပါး အလိုက် အစီအရင်</h2><details class="tr-advanced raja-entry"><summary>ပါရိဝါရ — ရေပြည့်အိုး လှူခြင်း</summary><div class="raja-body"><p>ပါရိဝါရအရပ်မှာ — ရေပြည့်အိုး လှူရတယ်။ အဲဒီမှာ ပြည့်ဝခြင်း၊ အေးချမ်းခြင်း နိမိတ်ကို ယူတာဖြစ်လို့ [မူရင်းစာလုံးအချို့ မရှင်းလင်းပါ]။ တကယ့်ကို ရေပြည့်အိုးပဲ သုံးရပါမယ်။</p><p>အဲဒီမှာ လှူမယ်ဆိုရင်တော့ အိုးအရေအတွက်ကို ကမ္မဇိတ်နဲ့ ယူနိုင်ရင် ပိုကောင်းပါတယ်။ ဥပမာ — တနင်္ဂနွေသားသမီးက အောင်ပသဘာကြောင့် အိုးငါးလုံး လှူသင့်တယ်ပေါ့။ ကြာသပတေးသားသမီးက အိုးတစ်လုံး လှူသင့်တယ်ပေါ့။ အိမ်မှာထားရင်တော့ ဘာသာ၊ လူမျိုးဆိုင်ရာ အယူတွေအရ အိုးတစ်လုံး၊ နှစ်လုံးစသဖြင့် ထားရပါတယ်။ အိုးခုနစ်လုံး ထားပါတို့ ဘာတို့နဲ့ ဟာသတွေ လျှောက်မလုပ်ကြပါနဲ့။</p></div></details><details class="tr-advanced raja-entry"><summary>အာယု — ဆန်၊ ဆီ၊ ပဲ လှူခြင်း</summary><div class="raja-body"><p>အာယုအရပ်မှာ — သင့်လျော်ရာ အိုး၊ ခွက်၊ ဘူးတွေနဲ့ ဆန်၊ ဆီ၊ ပဲ အစရှိတာတွေကို ထည့်ပြီး အမြင့်တစ်နေရာမှာ ထားရပါတယ်။ ဒါဟာ အစာရေစာ ပေါများဖို့ ရည်စူးထားတဲ့ သဘောပါပဲ။ နေအိမ်ရဲ့ ဘုရားကျောင်းဆောင်ပေါ်မှာပဲ အာယုအရပ်ကို ရှာပြီး အဲဒီမှာ ထားပြီး ဘုရားကို ကပ်လှူလို့ ရပါတယ်။ သင့်လျော်ရာ ကာလတစ်ခုရောက်ရင်တော့ ဒါတွေကို ယူပြီး သင့်လျော်သလို လှူရပါတယ်။ အဲလို လှူရာမှာ —</p><p>ကိုယ့်ထက် အသက်၊ ဝါ ငယ်သူများ၊ မိမိရဲ့ ဝန်ထမ်းများ၊ မိမိက ကြည့်ရှုစောင့်ရှောက်ရမယ့် ဝတ္တရားရှိသူများကို ပေးလှူခဲ့ရင် — ဒီလို ပေးလှူရင်း မိမိပေါ်ကို သစ္စာရှိသော၊ အလွန်ကူညီစောင့်ရှောက်တတ်သော အခြေအရံ အသိုင်းအဝိုင်းကြီးတစ်ခု ခိုင်ခိုင်မြဲမြဲ ရှိလာစေပါတယ်။</p><p>မိမိထက် သက်ကြီးဝါကြီးများကို ပြန်ကန်တော့ခဲ့ရင် — လူကြီးသူမတွေရဲ့ မေတ္တာဓာတ်ကို အထူး ရစေတတ်ပါတယ်။</p><p>သံဃာတော်များ၊ သီလရှင်များကို ပြန်လှူခဲ့ရင် — သာသနာ့အဆောင်အရောင်ကို ရစေတတ်ပါတယ်။</p><p>မရှိဆင်းရဲသားများကို လှူခဲ့ရင်တော့ အင်မတန် ချမ်းသာကြွယ်ဝစေပါတယ်။ ဒီတော့ … ဘယ်အချိန်မှာ ထားမယ်၊ ဘယ်နှစ်ရက် ထားမယ်၊ ဘယ်သူ့ကို လှူမယ်ဆိုတာတွေဟာ … အခြေအနေ အချိန်အခါပေါ် ချင့်ဆဖို့ပါပဲ။</p><p>ပေးလှူရာမှာ စေတနာ ထက်သန်ပါစေ။ ဥပမာ — ကိုယ်က ဆန်လေး လက်တစ်ဆုပ် ဘူးနဲ့ ထည့်ပြီး အမြင့်တင်ထားတယ်ဆိုရင် ပြန်လှူချိန်မှာ ဆန်အိတ်လိုက် ဝယ်ပြီး ခုနက ဆန်လေး ရောပေးလိုက်လို့ ရပါတယ်။ ဒီနေရာမှာ စေတနာ ထက်သန်လေ အကျိုးပေး ကြီးမားလေပါပဲ။</p></div></details><details class="tr-advanced raja-entry"><summary>နာဂရ — ထီး၊ တံခွန်၊ ဆန်ပေါက်ပေါက်နှင့် ယပ် လှူခြင်း</summary><div class="raja-body"><p>နာဂရအရပ်မှာ — ထီး၊ တံခွန်၊ ကုက္ကား၊ ကြက်လျှာ အစရှိတာတွေကို စိတ်ကြိုက်သာ လှူပါ။ မဖြစ်မနေပါရမှာကတော့ ဆန်ပေါက်ပေါက်နဲ့ ယပ်ပါပဲ။ ချမ်းသာကြွယ်ဝစေပါတယ်။ ဘုန်းတန်ခိုး၊ ဩဇာအာဏာ အထူးကြီးမားစေပါတယ်။ ဆန်ပေါက်ပေါက်နဲ့ ယပ်ကို တွဲရတာကတော့ ဒီအကျိုးပေးတွေကို ရလာချိန်မှာ အပူအပင် ကင်းငြိမ်းပြီး အေးချမ်းစွာ ရယူနိုင်ဖို့ တွဲရတာ ဖြစ်ပါတယ်။</p></div></details><details class="tr-advanced raja-entry"><summary>ဘုမ္မိ — စာအုပ်၊ စာရေးကိရိယာ လှူခြင်း</summary><div class="raja-body"><p>ဘုမ္မိအရပ်မှာ — ဗလာစာအုပ် အပါအဝင် စာရေးကိရိယာတွေ လှူရပါတယ်။ ဒါဟာ မိမိမှာ လျှို့ဝှက် လုပ်ကြံနေတဲ့ ရန်သူတွေ ရှိနေရင် အချိန်မနှောင်းမီ ပေါ်လာစေဖို့ ရည်ရွယ်တာ ဖြစ်ပါတယ်။ ရှေးမင်းများ လက်ထက်က ဘုန်းကြီးကျောင်းတွေမှာ စာပေရေးသားဖို့ ပေရွက်တို့၊ ကန့်ကူဆံတို့ လှူကြတာဟာ ဒီအတွက်ပါပဲ။</p><p>အဲဒီလိုပဲ ဟောဒီဘုမ္မိရပ်မှာ မြင်းဖြူရှင်နတ်၊ ဟနုမာန်မျောက်မင်း အစရှိတဲ့၊ ဘေးရန်တို့ကို ဖြိုဖျက်ပေးတတ်တဲ့ နတ်ရုပ်၊ နတ်ပုံများ ထားရှိ ကိုးကွယ်ရပါတယ်။ အိမ်ထဲမှာပဲ ဖြစ်စေ၊ သက်ဆိုင်ရာ နတ်နန်းမှာပဲ ဖြစ်စေပေါ့။ အဓိကကတော့ ဘုမ္မိအရပ် ဖြစ်ဖို့ပါပဲ။</p></div></details><details class="tr-advanced raja-entry"><summary>ဂဟပတိ — ပလ္လင်၊ နေရာထိုင်ခင်း လှူခြင်း</summary><div class="raja-body"><p>ဂဟပတိအရပ်မှာ — ပလ္လင်၊ နေရာထိုင်၊ ဗိတာန် အစရှိတဲ့ အရာတွေကို လှူရပါတယ်။ ဒီဂဟပတိဟာ မိမိရဲ့ ဘုန်းတန်ခိုးကို အများသိအောင် ထုတ်ပြရတဲ့ နေရာ ဖြစ်တယ်။ ဒါကြောင့် ဒီနေရာမှာ ဒီသဘောတွေပါတဲ့ ပလ္လင်လို အရာတွေ လှူရတာဖြစ်တယ်။ ကျက်သရေ ရှိရမယ်၊ အဆင့်မြင့်ရမယ်၊ ကောင်းမွန်ပြီး စည်းစိမ်ရှိရမယ်ဆိုတဲ့ ဒါနမျိုးကို မိမိ အစွမ်းအလိုက် ပြုရပါတယ်။</p></div></details><details class="tr-advanced raja-entry"><summary>တေဇ — မင်္ဂလာအသုံးအဆောင်များ ထားရှိခြင်း</summary><div class="raja-body"><p>တေဇအရပ်မှာ — ရွှေသား၊ ငွေသား၊ ရတနာ အစရှိတာတွေနဲ့ ဘုန်းတန်ခိုး၊ ကျက်သရေ၊ မင်္ဂလာ၊ ချမ်းသာကြွယ်ဝမှုကို ဖော်ဆောင်တဲ့ အသုံးအဆောင်ပစ္စည်းများ၊ ပန်းချီကားများကို ထားရပါတယ်။ ဒါတွေကို ကိုယ်က မကြာခဏ မြင်တွေ့နေတာ၊ အသုံးပြုနေတာမျိုး ဖြစ်ရပါမယ်။</p><p>တေဇဆိုတာ မိမိရဲ့ ဘုန်းတန်ခိုးအလိုက် ရရှိလာသော အရာတွေကို သုံးဆောင်ခံစားရသော နေရာ ဖြစ်ပါတယ်။ ဥပမာ — ကြာသပတေးသား ကျွန်တော်ဟာ ကျွန်တော့်ကို လာကန်တော့တဲ့ မုန့်လေးကို စားချိန်မှာ အိမ်ခန်းရဲ့ တေဇထောင့်မှာ ထိုင်စားမယ်ပေါ့။ ဒါမျိုးက အမြဲအဆင်ပြေမနေလို့ ခုနက ပြောထားတဲ့ အရာတွေ စီရင်ထားရတာ ဖြစ်ပါတယ်။</p><p>အိမ်ထောင်ဦးစီးဟာ အိမ်ရဲ့ အတွင်းပိုင်း တေဇထောင့်မှာ စာဖတ်ခန်း၊ အနားယူခန်းမျိုး ဖန်တီးထားနိုင်ရင် အကောင်းဆုံးပါ။ ဒါပေမယ့် ဒီနေရာမှာ အရက်တော့ လုံးဝ မသောက်ရပါ။</p><p>ငွေကလပ်၊ ငွေသာက်ရေခွက်၊ ငွေရေခွက်အဖုံး … ဒီသုံးမျိုး တစ်စုံ ပန်းထိမ်မှာ အသေအချာ အပ်ပေးပြီး အလုပ်စားပွဲရဲ့ တေဇအရပ်မှာ ပုံသေထားရှိပြီး အသုံးပြုစေခဲ့တာ … ကိုဗစ်ကာလကို ဖြတ်သန်းရတဲ့ သိန်းထောင်ချီ ချမ်းသာသူဟာ … ခုတော့ သိန်းသောင်းချီ ချမ်းသာနေပါပြီ။</p></div></details><details class="tr-advanced raja-entry"><summary>ဋ္ဌာန — အစားအသောက်များ လှူဒါန်းခြင်း</summary><div class="raja-body"><p>ဋ္ဌာနအရပ်မှာ — ချို၊ ချဉ်၊ ငန် စသဖြင့် အရသာစုံတဲ့၊ ထမင်းဟင်း အကောင်းစားများကို ဆွမ်းချိုင့်အဖြစ် စီစဉ် ပို့ဆောင်တာ၊ အများသူငါကို ကျွေးတာဟာ အလွန်ကောင်းပါတယ်။</p><p>သူဌေးတစ်ယောက်ဟာ သူ့လုပ်ငန်းသဘောအရ မကြာခဏ ဧည့်စာကျွေးရတာမျိုးတွေ ရှိနေတော့ သူ့အိမ်က ကြည့်လို့ ဋ္ဌာနအရပ်မှာ ရှိနေတဲ့ စားသောက်ဆိုင် အကောင်းစား တစ်ခုကို ပုံသေ ရွေးပေးထားလိုက်တာပါပဲ။</p></div></details><details class="tr-advanced raja-entry"><summary>သီရိ — ခရုသင်းနှင့် ရေ အသုံးပြုခြင်း</summary><div class="raja-body"><p>သီရိအရပ်မှာ — ဒီမှာ လုပ်ရမယ့် အစီအရင်တွေအားလုံး၊ ဆောင်ရန် ရှောင်ရန်များ အားလုံးဟာ တေဇအရပ်နဲ့ တထေရာထဲ တူတယ်လို့ သိထားပါ။ ဒါပေမယ့် တကယ်တမ်း အကောင်းဆုံး အစီအရင်ကတော့ ဒီ သီရိအရပ်မှာ ခရုသင်းထဲ ရေထည့်ထားပြီး အဲဒီရေနဲ့ မျက်နှာသစ်တာ၊ ခေါင်းလျှော်တာကို လုပ်ရပါတယ်။</p></div></details></section></div></main><dialog id="houseReader" aria-labelledby="houseReaderTitle" class="house-reader">
 <div class="house-reader-head"><div><h2 id="houseReaderTitle">ဌာန</h2><p id="houseReaderContext"></p></div><button type="button" id="houseReaderClose" aria-label="ပိတ်ရန်">✕ ပိတ်ရန်</button></div>
 <div class="house-reader-content" id="houseReaderContent"></div>
-</dialog><nav class="navbar no-print" aria-label="ပင်မမီနူး"><button data-screen="home" class="active" aria-current="page"><span class="symbol">⌂</span>ပင်မ</button><button data-screen="birth"><span class="symbol">▦</span>အဋ္ဌလဂ်</button><button data-screen="calendar"><span class="symbol">▤</span>ပြက္ခဒိန်</button><button data-screen="settings"><span class="symbol">⚙</span>ဆက်တင်</button></nav><footer>အဋ္ဌလဂ် V3.2</footer><script>/*
+</dialog><nav class="navbar no-print" aria-label="ပင်မမီနူး"><button data-screen="home" class="active" aria-current="page"><span class="symbol">⌂</span>ပင်မ</button><button data-screen="birth"><span class="symbol">▦</span>အဋ္ဌလဂ်</button><button data-screen="calendar"><span class="symbol">▤</span>ပြက္ခဒိန်</button><button data-screen="settings"><span class="symbol">⚙</span>ဆက်တင်</button></nav><footer>အဋ္ဌလဂ် V3.3</footer><script>/*
  MIT
 
 
@@ -3108,6 +3127,67 @@ merge.onclick=()=>{
 let scheduled=false;new MutationObserver(()=>{if(!scheduled){scheduled=true;queueMicrotask(()=>{scheduled=false;fillProfiles()})}}).observe($('a_trFive'),{childList:true,subtree:true,characterData:true});
 $('a_trName').addEventListener('change',fillProfiles);
 fillProfiles();filterSaved();refreshBackupCounts();
+})();
+</script>
+<script id="v33-pali-script">
+(function(){
+'use strict';
+const api=window.athaV31,extra=window.athaV32;if(!api||!extra)return;
+const $=id=>document.getElementById(id);
+const pali=Object.freeze({
+ 'ပါရိဝါရ':'မုဒိတာ',
+ 'အာယု':'ဒုက္ခာ',
+ 'နာဂရ':'ဒဏ္ဍာ',
+ 'သီရိ':'အဋ္ဌ ဒုက္ခံ။\nသောဠသ ဥပဒ္ဒဝံ။',
+ 'ဘုမ္မိ':'သီလာ',
+ 'ဋ္ဌာန':'သုခံ',
+ 'တေဇ':'ဝိယော',
+ 'ဂဟပတိ':'ပရိဝါရာ'
+});
+const root=$('a_trFive'),reader=$('houseReaderContent'),readerTitle=$('houseReaderTitle');
+const mk=(t,text,cls)=>{const e=document.createElement(t);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const modeButtons=Array.from(document.querySelectorAll('[data-v33-mode]'));
+let mode='house';
+function applyLabels(){
+ for(const cell of root.querySelectorAll('.pattern-grid > .tr-cell')){
+  const h=cell.textContent.trim(),p=pali[h];
+  if(p){cell.dataset.v33Pali=p;cell.dataset.v33House=h;cell.setAttribute('aria-label',h+' — '+p.replace(/\n/g,' ')+' ဖတ်ရန်')}
+  else {cell.removeAttribute('data-v33-pali');cell.removeAttribute('data-v33-house')}
+ }
+ root.classList.toggle('v33-pali-mode',mode==='pali');
+ modeButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v33Mode===mode)));
+}
+modeButtons.forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.v33Mode;applyLabels()}));
+new MutationObserver(applyLabels).observe(root,{childList:true,subtree:true,characterData:true});
+applyLabels();
+function attachReader(){
+ const h=readerTitle.textContent.trim();if(!pali[h]||reader.querySelector('.v33-reader-pali'))return;
+ const section=mk('div',null,'reader-section v33-reader-pali');section.append(mk('h3','ဌာနအလိုက် ပါဠိစာသား'),mk('p',pali[h],'v33-pali-text'));
+ section.append(mk('p','ကိုရဲနိုင် အတည်ပြုထားသော ပါဠိစာသား။','tiny'));
+ const first=reader.querySelector('.reader-section');if(first)first.before(section);else reader.append(section);
+}
+new MutationObserver(attachReader).observe(reader,{childList:true});
+const daySelect=$('v33Weekday'),preview=$('v33Preview'),ring=[0,1,2,5,8,7,6,3];
+api.days.forEach((d,i)=>{const opt=mk('option',d+'သားသမီး');opt.value=String(i);daySelect.append(opt)});
+function renderPreview(){
+ const natal=Number(daySelect.value);if(!Number.isInteger(natal)||natal<0||natal>7)return;
+ preview.replaceChildren();
+ const houses=extra.grid({natal});
+ houses.forEach((h,i)=>{
+  if(!h){const center=mk('div',api.days[natal]+'သားသမီး','tr-cell v33-center');preview.append(center);return}
+  const cell=mk('button',null,'tr-cell v33-preview-cell');cell.type='button';cell.append(mk('span',h,'v33-preview-house'),mk('strong',pali[h],'v33-pali-text'));
+  cell.setAttribute('aria-label',h+' — '+pali[h].replace(/\n/g,' ')+' ဖတ်ရန်');
+  cell.addEventListener('click',()=>{
+   const trigger=Array.from(document.querySelectorAll('[data-house-reader]')).find(b=>b.dataset.houseReader===h);if(!trigger)return;
+   trigger.click();const select=reader.querySelector('select');const day=api.days[ring.indexOf(i)];
+   if(select&&day){select.value=day;select.dispatchEvent(new Event('change'))}
+   const context=$('houseReaderContext');context.textContent=api.days[natal]+'သားသမီး ပါဠိခွင် · '+day+' ဂြိုဟ်နံ';
+  });
+  preview.append(cell);
+ });
+}
+daySelect.addEventListener('change',renderPreview);
+renderPreview();
 })();
 </script>
 </body></html>
