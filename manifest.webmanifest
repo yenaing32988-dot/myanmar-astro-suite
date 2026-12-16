@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "မြန်မာ့ဗေဒင် စွယ်စုံစက်",
+  "short_name": "စွယ်စုံစက်",
+  "lang": "my",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f5f3",
+  "theme_color": "#12453e",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
